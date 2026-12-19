@@ -459,6 +459,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .btn.oauth svg{width:18px;height:18px;flex:none}
 .auth-div{display:flex;align-items:center;gap:12px;margin:2px 0 14px;font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .auth-div::before,.auth-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:40px;align-items:center}
+.login-points{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;color:#b4bdd8}
+.login-points li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px}
+.login-points b{color:var(--fg)}
+.login-points span.num{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px var(--mono);color:var(--accent-ink);background:linear-gradient(135deg,#ffd08a,var(--accent));flex:none;margin-top:2px}
+.login-card{padding:28px;display:grid;gap:14px}
+@media (max-width:900px){.login-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -472,13 +479,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap bar">
     <a class="brand" href="#top"><i></i>Yearlight</a>
     <nav class="links" id="mainNav" aria-label="Main">
-      <a href="#planner">Plan builder</a>
+      <a href="#what">What is this</a>
+      <a href="#login">Log in</a>
+      <a href="#proof">Reviews</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="bar-act">
       <button class="btn small auth-pill" id="authBtn" type="button">Log in</button>
-      <a class="btn primary small" href="#planner">Plan my 2027</a>
+      <a class="btn primary small" href="#login">Start planning</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
   </div>
@@ -493,7 +502,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="lede">Yearlight turns a blank year into twelve months you can see. Place each goal where it fits, spot the months that are too full, and put your check-ins on the calendar.</p>
         <p class="diff-line">Unlike flat to-do lists that hide how packed a month is, Yearlight maps your entire year at once and flags overcrowded months before you burn out.</p>
         <div class="cta-row">
-          <a class="btn primary" href="#planner">Build my 2027 plan</a>
+          <a class="btn primary" href="#login">Log in &amp; build my 2027 plan</a>
+          <a class="btn" href="#what">What is Yearlight?</a>
         </div>
         <div class="facts label"><span>12 months</span><span>5 life areas</span><span>4 quarterly check-ins</span></div>
       </div>
@@ -521,48 +531,76 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </div>
 
-      <section id="planner">
+  <section id="what">
     <div class="wrap">
       <div class="sec-head">
-        <span class="label">Plan builder</span>
-        <h2>Try it now with your own 2027</h2>
-        <p>Add goals, tick them off for a little celebration, and drag them between months. The ring above lights up for every month you fill, and your plan stays in this browser.</p>
+        <span class="label">What is Yearlight?</span>
+        <h2>One year, laid out where you can see all of it</h2>
+        <p>Most plans live in a flat list that hides how packed a month actually feels. Yearlight gives you a two-part workspace: plan all 12 months on one wall, then track everything you complete.</p>
       </div>
-      <div class="planner">
-        <div class="panel glass">
-          <div class="summary" id="summary">
-            <div class="ringrow">
-              <div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ad1c8"/><stop offset=".55" stop-color="#ffb454"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient></defs><circle class="rt" cx="40" cy="40" r="34"/><circle class="rf" id="ringFill" cx="40" cy="40" r="34"/></svg><span id="ringPct">0%</span></div>
-              <div><div class="rtitle" id="rTitle">Your year</div><div class="rsub" id="rSub"></div></div>
-            </div>
-            <div class="stats"><div class="stat"><em id="sT">0</em><span>Goals</span></div><div class="stat"><em id="sD">0</em><span>Done</span></div><div class="stat"><em id="sU">0</em><span>Months</span></div></div>
-          </div>
-          <form class="add" id="addForm" autocomplete="off">
-            <label for="goalText">Goal
-              <input id="goalText" type="text" maxlength="80" required placeholder="Run a 10K">
-            </label>
-            <div class="row2">
-              <label for="goalArea">Area
-                <select id="goalArea"></select>
-              </label>
-              <label for="goalMonth">Month
-                <select id="goalMonth"></select>
-              </label>
-            </div>
-            <button class="btn primary" type="submit">Add to my year</button>
-          </form>
-          <div class="sidebtns">
-            <button class="btn small" id="copyBtn" type="button">Copy plan</button>
-            <button class="btn small" id="clearBtn" type="button">Clear all</button>
-          </div>
-          <textarea id="planText" readonly aria-label="Plan as text"></textarea>
-          <div class="tip"><span><b>Tap the circle</b> on a goal to complete it.</span><span>Use <b>+ Add goal</b> inside any month for a quick add.</span><span class="dnd"><b>Drag</b> a goal onto another month to move it.</span></div>
-        </div>
+      <div class="feat">
+        <article class="glass">
+          <div class="ico" style="--tint:rgba(255,180,84,.35)"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="#ffb454" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="20" height="18" rx="3"/><path d="M3 11h20M9 3v4M17 3v4"/></svg></div>
+          <h3>12-month year wall</h3>
+          <p>See every month of 2027 on one screen. Drag goals between months and watch your progress ring fill in.</p>
+        </article>
+        <article class="glass">
+          <div class="ico" style="--tint:rgba(255,138,122,.35)"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="#ff8a7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l10 18H3z"/><path d="M13 10v5M13 18v.5"/></svg></div>
+          <h3>Crowded month warning</h3>
+          <p>Any month with more than four goals gets flagged automatically so you can rebalance before burnout hits.</p>
+        </article>
+        <article class="glass">
+          <div class="ico" style="--tint:rgba(143,209,139,.35)"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="#8fd18b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="9"/><path d="M9 13.5l2.8 2.8L17.5 10"/></svg></div>
+          <h3>Dedicated “What’s complete” log</h3>
+          <p>Tell Yearlight what you finished, capture short reflections on what worked, and export your completed wins anytime.</p>
+        </article>
+        <article class="glass">
+          <div class="ico" style="--tint:rgba(90,209,200,.35)"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="#5ad1c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19a4 4 0 0 1-.5-7.97A6 6 0 0 1 17.2 9.4 4.5 4.5 0 1 1 19 19H6z"/></svg></div>
+          <h3>Private cloud sync</h3>
+          <p>Sign in with Google or email and your 2027 goals, completed wins, and unlocked tier stay synced across every device.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="login" class="band">
+    <div class="wrap login-grid">
+      <div>
+        <span class="label">Sign in to start</span>
+        <h2 style="font-size:clamp(2rem,4.2vw,3.1rem);margin-top:12px">Log in and open your 2027 workspace</h2>
+        <p style="color:#a3acca;margin-top:14px;max-width:34em">Create a free account in seconds. Once you sign in, you go straight to your personal workspace:</p>
+        <ul class="login-points">
+          <li><span class="num">1</span><div><b>Your 2027 Plan Builder</b> — map goals across 12 months, filter by life area, and drag to rebalance.</div></li>
+          <li><span class="num">2</span><div><b>What’s Complete</b> — tick off finished goals, log completed milestones, and write reflections on what worked.</div></li>
+          <li><span class="num">3</span><div><b>Start free</b> — up to 5 goals free forever, or unlock unlimited goals anytime with a one-time payment.</div></li>
+        </ul>
+      </div>
+      <div class="login-card glass">
         <div>
-          <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
-          <div class="note" id="note"></div>
-          <div class="wall" id="wall"></div>
+          <span class="label">Account access</span>
+          <h3 id="inlineAuthTitle" style="font-size:1.45rem;margin-top:6px">Sign in to Yearlight</h3>
         </div>
+        <div class="oauth-stack" style="margin-bottom:4px">
+          <button class="btn oauth" type="button" data-oauth="google">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            Continue with Google
+          </button>
+        </div>
+        <div class="auth-div" style="margin:0">or email</div>
+        <div class="auth-tabs" id="inlineAuthTabs" role="group" aria-label="Login or Sign up">
+          <button type="button" data-imode="login" aria-pressed="true">Log in</button>
+          <button type="button" data-imode="signup" aria-pressed="false">Sign up</button>
+        </div>
+        <form class="auth-form" id="inlineAuthForm">
+          <label for="inEmail">Email
+            <input id="inEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label for="inPass">Password
+            <input id="inPass" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+          </label>
+          <button class="btn primary" id="inSubmit" type="submit">Log in</button>
+        </form>
+        <div class="pay-status" id="inlineAuthStatus"></div>
       </div>
     </div>
   </section>
@@ -624,7 +662,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <li>Twelve-month year wall</li>
             <li>Up to 5 goals</li>
           </ul>
-          <a class="btn" href="#planner">Start planning</a>
+          <a class="btn" href="#login">Start free</a>
         </div>
         <div class="plan glass mid">
           <h3>Plus</h3>
@@ -740,7 +778,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <h2>Give 2027 a shape before it gives you one</h2>
       <p>Add your first goal and see the year light up.</p>
-      <a class="btn primary" href="#planner">Build my 2027 plan</a>
+      <a class="btn primary" href="#login">Log in &amp; start planning</a>
     </div>
   </div>
 </main>
@@ -1029,56 +1067,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     resize();start();
   })();
 
-  /* ---------- Planner ---------- */
+  /* ---------- Utilities & 3D hero ring ---------- */
   var $=function(id){return document.getElementById(id);};
-  var areaSel=$('goalArea'),monthSel=$('goalMonth');
-  Object.keys(AREAS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=AREAS[k].label;areaSel.appendChild(o);});
-  MONTHS.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m;monthSel.appendChild(o);});
-  monthSel.value=0;
-
-  var chipsEl=$('chips');
-  function buildChips(){
-    chipsEl.innerHTML='';
-    var all=[['all','All areas',null]].concat(Object.keys(AREAS).map(function(k){return [k,AREAS[k].label,AREAS[k].color];}));
-    all.forEach(function(a){
-      var b=document.createElement('button');b.type='button';b.className='chip';
-      b.setAttribute('aria-pressed',String(state.filter===a[0]));
-      if(a[2]){var i=document.createElement('i');i.style.setProperty('--dot',a[2]);b.appendChild(i);}
-      b.appendChild(document.createTextNode(a[1]));
-      b.addEventListener('click',function(){state.filter=a[0];render();});
-      chipsEl.appendChild(b);
-    });
-  }
-
-  var rendered=false,sumReady=false,CIRC=213.63,lastSum=null;
-  var CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-
-  /* confetti */
-  var fx=(function(){
-    var cv=$('fx'),ctx=cv.getContext('2d'),ps=[],raf=0,dpr=Math.min(window.devicePixelRatio||1,2);
-    function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
-    size();addEventListener('resize',size);
-    function step(){
-      ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.scale(dpr,dpr);
-      ps=ps.filter(function(p){return p.l>0&&p.y<innerHeight+40;});
-      ps.forEach(function(p){
-        p.vy+=.22;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;
-        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.min(1,p.l/25);ctx.fillStyle=p.c;
-        if(p.s)ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);else{ctx.beginPath();ctx.arc(0,0,p.w/2,0,6.283);ctx.fill();}
-        ctx.restore();
-      });
-      raf=ps.length?requestAnimationFrame(step):0;
-      if(!raf){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);}
-    }
-    return {burst:function(x,y,cols,n,pow){
-      if(reduce)return;
-      for(var k=0;k<n;k++){var a=Math.random()*6.283,v=(Math.random()*.7+.3)*pow;
-        ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.5,w:5+Math.random()*5,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[k%cols.length],s:Math.random()>.4,l:70+Math.random()*50});}
-      if(!raf)raf=requestAnimationFrame(step);
-    }};
-  })();
-
+  var TIER_KEY='yearlight-paid-tier';
+  function getPaidTier(){try{return JSON.parse(localStorage.getItem(TIER_KEY)||'null');}catch(e){return null;}}
   function toast(msg,label,fn){
     var host=$('toasts'),t=el('div','toast');
     t.appendChild(el('span','',msg));
@@ -1088,227 +1081,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     host.appendChild(t);while(host.children.length>3)host.firstChild.remove();
     timer=setTimeout(kill,label?6000:2600);
   }
-
-  function countTo(node,to,suffix){
-    suffix=suffix||'';var from=parseInt(node.textContent,10)||0;
-    if(reduce||from===to){node.textContent=to+suffix;return;}
-    var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/800);node.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)))+suffix;if(k<1)requestAnimationFrame(f);})(t0);
-  }
-  function paintSummary(){
-    if(!lastSum)return;var m=lastSum;
-    $('ringFill').style.strokeDashoffset=CIRC*(1-m.pct/100);
-    countTo($('ringPct'),m.pct,'%');countTo($('sT'),m.total);countTo($('sD'),m.done);countTo($('sU'),m.used);
-    var title,sub;
-    if(!m.total){title='A blank page';sub='Add your first goal and watch the ring come alive.';}
-    else if(m.pct===100){title='Year complete!';sub='Every goal is done. Add more or enjoy it.';}
-    else if(m.pct>=50){title='More than halfway';sub=(m.total-m.done)+' to go. Busiest month: '+MONTHS[m.busiest]+'.';}
-    else if(m.done>0){title='Momentum is building';sub=m.done+' done, '+(m.total-m.done)+' to go. Busiest month: '+MONTHS[m.busiest]+'.';}
-    else{title='Ready when you are';sub='Tick the circle on a goal to complete it.';}
-    if(m.crowded)sub+=' '+m.crowded+(m.crowded===1?' month is':' months are')+' crowded.';
-    $('rTitle').textContent=title;$('rSub').textContent=sub;
-    $('summary').classList.toggle('all',m.pct===100&&m.total>0);
-  }
-
-  var FREE_LIMIT=5,TIER_KEY='yearlight-paid-tier';
-  function getPaidTier(){try{return JSON.parse(localStorage.getItem(TIER_KEY)||'null');}catch(e){return null;}}
-  function isPaidUser(){return !!getPaidTier();}
-  function promptUpgrade(){
-    toast('Free plan limit reached (5/5 goals). Upgrade to add more.','Upgrade',function(){
-      var pr=document.getElementById('pricing');if(pr)pr.scrollIntoView({behavior:'smooth'});
-    });
-  }
-  function addGoal(text,area,month){
-    if(state.isExample){state.goals=[];state.isExample=false;}
-    if(!isPaidUser()&&state.goals.length>=FREE_LIMIT){
-      promptUpgrade();
-      return false;
-    }
-    var id=state.nextId++;state.goals.push({id:id,text:text,area:area,month:month,done:false});
-    state.justAdded=id;save();render();toast('Added to '+MONTHS[month]);
-    return true;
-  }
-  function removeGoal(g,li){
-    li.classList.add('out');
-    setTimeout(function(){
-      var idx=state.goals.indexOf(g);if(idx<0)return;
-      state.goals.splice(idx,1);save();render();
-      var short=g.text.length>26?g.text.slice(0,26)+'\u2026':g.text;
-      toast('Removed "'+short+'"','Undo',function(){state.goals.splice(Math.min(idx,state.goals.length),0,g);state.justAdded=g.id;save();render();});
-    },reduce?0:240);
-  }
-  function toggle(g,ck){
-    var r=ck.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-    g.done=!g.done;
-    var mt=state.goals.filter(function(q){return q.month===g.month;});
-    var monthFull=g.done&&mt.every(function(q){return q.done;});
-    var allFull=g.done&&state.goals.every(function(q){return q.done;});
-    if(g.done){state.justDone=g.id;fx.burst(x,y,[AREAS[g.area].color,'#ffffff','#ffd08a'],26,6);}
-    if(monthFull)state.celebrate=g.month;
-    save();render();
-    if(monthFull){
-      var c=$('wall').querySelector('[data-m="'+g.month+'"]');
-      if(c){var cr=c.getBoundingClientRect();setTimeout(function(){fx.burst(cr.left+cr.width/2,cr.top+cr.height/2,['#8fd18b','#ffb454','#a99bff','#5ad1c8','#ff8a7a'],70,9);},160);}
-      toast(MONTHS[g.month]+' complete! \uD83C\uDF89');
-    }
-    if(allFull){
-      setTimeout(function(){
-        fx.burst(innerWidth*.25,innerHeight*.5,['#8fd18b','#ffb454','#a99bff','#5ad1c8','#ff8a7a'],90,12);
-        fx.burst(innerWidth*.75,innerHeight*.5,['#8fd18b','#ffb454','#a99bff','#5ad1c8','#ff8a7a'],90,12);
-      },300);
-      toast('Every single goal is done. Incredible!');
-    }
-  }
-
   function render(){
-    buildChips();
-    var wall=$('wall');wall.innerHTML='';
-    var counts=new Array(12).fill(0),doneC=new Array(12).fill(0);
-    state.goals.forEach(function(g){counts[g.month]++;if(g.done)doneC[g.month]++;});
-    var busiest=0;counts.forEach(function(c,k){if(c>counts[busiest])busiest=k;});
-
-    MONTHS.forEach(function(name,mi){
-      var inMonth=state.goals.filter(function(g){return g.month===mi&&(state.filter==='all'||g.area===state.filter);});
-      var full=counts[mi]>0&&doneC[mi]===counts[mi];
-      var card=el('div','month'+(counts[mi]>0?' has':'')+(counts[mi]>4?' crowded':'')+(full?' complete':'')+(state.celebrate===mi?' celebrate':''));
-      card.dataset.m=mi;card.dataset.s=String(Math.floor(((mi+1)%12)/3));card.style.setProperty('--i',mi);
-      var nm=el('span','num',('0'+(mi+1)).slice(-2));nm.setAttribute('aria-hidden','true');card.appendChild(nm);
-
-      var head=el('div','mh');head.appendChild(el('h3','',name));
-      if(counts[mi]>4)head.appendChild(el('span','pill','CROWDED'));
-      else if(full)head.appendChild(el('span','badge','\u2713 DONE'));
-      else head.appendChild(el('span','cnt',counts[mi]?doneC[mi]+'/'+counts[mi]+' done':''));
-      card.appendChild(head);
-
-      if(!inMonth.length){
-        card.appendChild(el('div','empty',counts[mi]?'No goals in this area':'Open month. Drop a goal here'));
-      }else{
-        var ul=el('ul');
-        inMonth.forEach(function(g){
-          var li=el('li','goal'+(g.done?' done':'')+(g.id===state.justAdded?' pop':'')+(g.id===state.justDone?' just':''));
-          li.style.setProperty('--dot',AREAS[g.area].color);li.draggable=true;li.title=AREAS[g.area].label;
-          var ck=el('button','ck');ck.type='button';ck.setAttribute('role','checkbox');ck.setAttribute('aria-checked',String(!!g.done));
-          ck.setAttribute('aria-label',(g.done?'Mark not done: ':'Mark done: ')+g.text);ck.innerHTML=CHECK;
-          ck.addEventListener('click',function(){toggle(g,ck);});
-          var rm=el('button','rm','\u00d7');rm.type='button';rm.setAttribute('aria-label','Remove: '+g.text);
-          rm.addEventListener('click',function(){removeGoal(g,li);});
-          li.appendChild(ck);li.appendChild(el('span','t',g.text));li.appendChild(rm);
-          li.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',String(g.id));e.dataTransfer.effectAllowed='move';li.classList.add('dragging');});
-          li.addEventListener('dragend',function(){li.classList.remove('dragging');Array.prototype.forEach.call(wall.children,function(c){c.classList.remove('over');});});
-          ul.appendChild(li);
-        });
-        card.appendChild(ul);
-      }
-
-      var qa=el('button','qa','+ Add goal');qa.type='button';
-      qa.addEventListener('click',function(){
-        if(!isPaidUser()&&!state.isExample&&state.goals.length>=FREE_LIMIT){promptUpgrade();return;}
-        var inp=el('input','qin');inp.type='text';inp.maxLength=80;inp.placeholder='New goal, then Enter';inp.setAttribute('aria-label','New goal for '+name);
-        qa.replaceWith(inp);inp.focus();
-        inp.addEventListener('keydown',function(e){
-          if(e.key==='Enter'){e.preventDefault();var v=inp.value.trim();if(v){if(!addGoal(v,state.filter!=='all'?state.filter:areaSel.value,mi)&&inp.parentNode)inp.replaceWith(qa);}}
-          else if(e.key==='Escape'){inp.replaceWith(qa);}
-        });
-        inp.addEventListener('blur',function(){if(!inp.value.trim()&&inp.parentNode)inp.replaceWith(qa);});
-      });
-      card.appendChild(qa);
-
-      var mt=counts[mi],pct=mt?Math.round(doneC[mi]/mt*100):0;
-      var bar=el('div','mbar'),bf=el('b');bar.appendChild(bf);card.appendChild(bar);
-      requestAnimationFrame(function(){requestAnimationFrame(function(){bf.style.width=pct+'%';});});
-
-      card.addEventListener('dragover',function(e){e.preventDefault();e.dataTransfer.dropEffect='move';card.classList.add('over');});
-      card.addEventListener('dragleave',function(e){if(!card.contains(e.relatedTarget))card.classList.remove('over');});
-      card.addEventListener('drop',function(e){
-        e.preventDefault();card.classList.remove('over');
-        var id=parseInt(e.dataTransfer.getData('text/plain'),10);
-        var g=state.goals.filter(function(q){return q.id===id;})[0];
-        if(!g||g.month===mi)return;
-        g.month=mi;state.justAdded=g.id;save();render();toast('Moved to '+name);
-      });
-      wall.appendChild(card);
-    });
-
-    if(rendered){wall.classList.add('settled');}
-    else{
-      rendered=true;
-      var go=function(){wall.classList.add('live');sumReady=true;paintSummary();setTimeout(function(){wall.classList.add('settled');},1300);};
-      if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();go();}},{threshold:.15});io.observe(wall);
-        var sio=new IntersectionObserver(function(en){if(en[0].isIntersecting){sio.disconnect();sumReady=true;paintSummary();}},{threshold:.3});sio.observe($('summary'));}
-      else{wall.classList.add('settled');sumReady=true;}
-    }
-    state.justAdded=null;state.justDone=null;state.celebrate=null;
-
-    var total=state.goals.length,done=state.goals.filter(function(g){return g.done;}).length;
-    lastSum={total:total,done:done,used:counts.filter(function(c){return c>0;}).length,pct:total?Math.round(done/total*100):0,busiest:busiest,crowded:counts.filter(function(c){return c>4;}).length};
-    if(sumReady)paintSummary();
-    if(state.isExample){
-      $('note').textContent='These five are example goals. Add your own goal to start fresh (Free plan includes up to 5 goals).';
-    }else if(!isPaidUser()&&total>=FREE_LIMIT){
-      $('note').innerHTML='Free plan limit reached (<strong>'+total+'/'+FREE_LIMIT+' goals</strong>). <a href="#pricing" style="color:var(--accent);font-weight:600">Upgrade to Plus ($4.99) or Crew ($12.99)</a> for unlimited goals.';
-    }else if(!isPaidUser()){
-      $('note').textContent='Free plan: '+total+' of '+FREE_LIMIT+' goals used.';
-    }else{
-      $('note').textContent='';
-    }
+    var counts=new Array(12).fill(0);
+    state.goals.forEach(function(g){if(g.month>=0&&g.month<12)counts[g.month]++;});
     scene3d.setCounts(counts);
-  }
-
-  $('addForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var input=$('goalText'),text=input.value.trim();
-    if(!text)return;
-    if(addGoal(text,areaSel.value,parseInt(monthSel.value,10))){input.value='';input.focus();}
-  });
-  $('clearBtn').addEventListener('click',function(){
-    if(!state.goals.length)return;
-    var snap=state.goals.slice(),was=state.isExample;
-    state.goals=[];state.isExample=false;save();render();
-    toast('Cleared '+snap.length+(snap.length===1?' goal':' goals'),'Undo',function(){state.goals=snap;state.isExample=was;save();render();});
-  });
-
-  function planText(){
-    var lines=['My 2027 plan',''];
-    MONTHS.forEach(function(m,i){
-      var gs=state.goals.filter(function(g){return g.month===i;});
-      if(!gs.length)return;
-      lines.push(m);
-      gs.forEach(function(g){lines.push('- ['+(g.done?'x':' ')+'] '+g.text+' ('+AREAS[g.area].label+')');});
-      lines.push('');
-    });
-    return lines.join('\n');
-  }
-  $('copyBtn').addEventListener('click',function(){
-    var btn=this,txt=planText(),ta=$('planText');
-    function fallback(){ta.value=txt;ta.style.display='block';ta.focus();ta.select();btn.textContent='Select and copy below';}
-    if(!state.goals.length){btn.textContent='Nothing to copy yet';setTimeout(function(){btn.textContent='Copy plan';},1800);return;}
-    try{
-      navigator.clipboard.writeText(txt).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy plan';},1800);},fallback);
-    }catch(e){fallback();}
-  });
-
-  /* Cursor spotlight */
-  $('wall').addEventListener('pointermove',function(e){
-    var c=e.target.closest&&e.target.closest('.month');if(!c)return;
-    var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
-  });
-
-  /* Tilt on the year wall */
-  if(!reduce&&window.matchMedia&&window.matchMedia('(hover: hover)').matches){
-    var wallEl=$('wall');
-    wallEl.addEventListener('pointermove',function(e){
-      var c=e.target.closest&&e.target.closest('.month');
-      Array.prototype.forEach.call(wallEl.children,function(m){
-        if(m!==c){m.style.removeProperty('--rx');m.style.removeProperty('--ry');}
-      });
-      if(!c)return;
-      var r=c.getBoundingClientRect();
-      var px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-      c.style.setProperty('--ry',(px*5).toFixed(2)+'deg');
-      c.style.setProperty('--rx',(-py*5).toFixed(2)+'deg');
-    });
-    wallEl.addEventListener('pointerleave',function(){
-      Array.prototype.forEach.call(wallEl.children,function(m){m.style.removeProperty('--rx');m.style.removeProperty('--ry');});
-    });
   }
 
   /* ---------- Site polish ---------- */
@@ -1712,6 +1488,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     $('authClose').addEventListener('click',closeAuth);
     modal.addEventListener('click',function(e){if(e.target===modal)closeAuth();});
     addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeAuth();});
+    function setInlineStatus(msg,cls){
+      var s=$('inlineAuthStatus');if(!s)return;
+      s.textContent=msg||'';s.className='pay-status'+(cls?' '+cls:'');
+    }
+    var inlineMode='login';
+    function syncInlineAuth(){
+      Array.prototype.forEach.call(document.querySelectorAll('#inlineAuthTabs button'),function(b){
+        b.setAttribute('aria-pressed',String(b.getAttribute('data-imode')===inlineMode));
+      });
+      if($('inlineAuthTitle'))$('inlineAuthTitle').textContent=inlineMode==='signup'?'Create your free account':'Sign in to Yearlight';
+      if($('inSubmit'))$('inSubmit').textContent=inlineMode==='signup'?'Create account':'Log in';
+      if($('inPass'))$('inPass').setAttribute('autocomplete',inlineMode==='signup'?'new-password':'current-password');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#inlineAuthTabs button'),function(b){
+      b.addEventListener('click',function(){inlineMode=b.getAttribute('data-imode');setInlineStatus('');syncInlineAuth();});
+    });
+
+    function goToWorkspace(){
+      location.replace('/app.html');
+    }
+
     Array.prototype.forEach.call(document.querySelectorAll('#authTabs button'),function(b){
       b.addEventListener('click',function(){authMode=b.getAttribute('data-amode');setAuthStatus('');updateAuthUI();});
     });
@@ -1720,49 +1517,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         var prov=b.getAttribute('data-oauth');
         var label=prov==='google'?'Google':'Apple';
         setAuthStatus('Redirecting to '+label+'\u2026');
+        setInlineStatus('Redirecting to '+label+'\u2026');
         loadSupabase().then(function(client){
           return client.auth.signInWithOAuth({
             provider:prov,
             options:{redirectTo:window.location.origin}
           });
         }).then(function(res){
-          if(res&&res.error)setAuthStatus(res.error.message,'err');
+          if(res&&res.error){setAuthStatus(res.error.message,'err');setInlineStatus(res.error.message,'err');}
         }).catch(function(err){
-          setAuthStatus((err&&err.message)||('Could not start '+label+' sign-in.'),'err');
+          var msg=(err&&err.message)||('Could not start '+label+' sign-in.');
+          setAuthStatus(msg,'err');setInlineStatus(msg,'err');
         });
       });
     });
+
+    function handleEmailAuth(mode,email,password,btn,setSt){
+      btn.disabled=true;
+      setSt(mode==='signup'?'Creating account\u2026':'Signing in\u2026');
+      loadSupabase().then(function(client){
+        return mode==='signup'
+          ? client.auth.signUp({email:email,password:password,options:{emailRedirectTo:window.location.origin}})
+          : client.auth.signInWithPassword({email:email,password:password});
+      }).then(function(res){
+        btn.disabled=false;
+        if(res.error){setSt(res.error.message,'err');return;}
+        if(mode==='signup'&&res.data&&!res.data.session){
+          setSt('Account created! Check your email to confirm, then log in.','ok');
+          return;
+        }
+        setSt('Signed in! Opening your 2027 planner\u2026','ok');
+        goToWorkspace();
+      }).catch(function(err){
+        btn.disabled=false;
+        setSt((err&&err.message)||'Authentication failed.','err');
+      });
+    }
 
     $('authForm').addEventListener('submit',function(e){
       e.preventDefault();
       var email=$('authEmail').value.trim(),password=$('authPass').value;
       if(!email||!password)return;
-      var btn=$('authSubmit');
-      btn.disabled=true;
-      setAuthStatus(authMode==='signup'?'Creating account\u2026':'Signing in\u2026');
-      loadSupabase().then(function(client){
-        return authMode==='signup'
-          ? client.auth.signUp({email:email,password:password,options:{emailRedirectTo:window.location.origin}})
-          : client.auth.signInWithPassword({email:email,password:password});
-      }).then(function(res){
-        btn.disabled=false;
-        if(res.error){setAuthStatus(res.error.message,'err');return;}
-        if(authMode==='signup'&&res.data&&!res.data.session){
-          setAuthStatus('Account created! Check your email to confirm, then log in.','ok');
-          return;
-        }
-        curUser=res.data&&res.data.user?res.data.user:null;
-        $('authForm').reset();
-        updateAuthUI();
-        pullPlanFromCloud();
-        setAuthStatus('Signed in! Cloud sync is active.','ok');
-        toast('Welcome, '+(curUser?curUser.email:'back')+'!');
-        setTimeout(closeAuth,900);
-      }).catch(function(err){
-        btn.disabled=false;
-        setAuthStatus((err&&err.message)||'Authentication failed.','err');
-      });
+      handleEmailAuth(authMode,email,password,$('authSubmit'),setAuthStatus);
     });
+    if($('inlineAuthForm')){
+      $('inlineAuthForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        var email=$('inEmail').value.trim(),password=$('inPass').value;
+        if(!email||!password)return;
+        handleEmailAuth(inlineMode,email,password,$('inSubmit'),setInlineStatus);
+      });
+    }
 
     $('authSignOut').addEventListener('click',function(){
       loadSupabase().then(function(client){return client.auth.signOut();}).then(function(){
@@ -1774,15 +1579,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     });
 
     loadSupabase().then(function(client){
-      client.auth.getUser().then(function(res){
-        curUser=res.data&&res.data.user?res.data.user:null;
+      client.auth.getSession().then(function(res){
+        if(res&&res.data&&res.data.session&&res.data.session.user){
+          goToWorkspace();
+          return;
+        }
         updateAuthUI();
-        if(curUser)pullPlanFromCloud();
       });
-      client.auth.onAuthStateChange(function(_ev,session){
-        curUser=session&&session.user?session.user:null;
-        updateAuthUI();
-        if(curUser)pullPlanFromCloud();
+      client.auth.onAuthStateChange(function(ev,session){
+        if((ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&session&&session.user){
+          goToWorkspace();
+        }
       });
       loadRemoteReviews();
     }).catch(function(){});
