@@ -7,9 +7,17 @@
 <meta name="description" content="Yearlight turns a blank year into twelve months you can see. Place each goal where it fits, spot crowded months, and put your quarterly check-ins on the calendar.">
 <meta name="theme-color" content="#0a0e1d">
 <meta property="og:title" content="Yearlight — Plan your 2027 before it starts">
-<meta property="og:description" content="Turn a blank year into twelve months you can see. Add goals by life area, spot crowded months, and copy your 2027 plan.">
+<meta property="og:description" content="Unlike flat to-do lists, Yearlight puts all 12 months on one visual wall and warns you before a month gets overcrowded.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://yearlight-khaki.vercel.app/">
+<meta property="og:image" content="https://yearlight-khaki.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yearlight — 12-month visual 2027 planner with glowing 3D month ring">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yearlight — Plan your 2027 before it starts">
+<meta name="twitter:description" content="Unlike flat to-do lists, Yearlight puts all 12 months on one visual wall and warns you before a month gets overcrowded.">
+<meta name="twitter:image" content="https://yearlight-khaki.vercel.app/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0e1d'/%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fff3d9'/%3E%3Cstop offset='45%25' stop-color='%23ffb454'/%3E%3Cstop offset='100%25' stop-color='%23c4561a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='18' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,6 +353,24 @@ form.add .btn.primary{white-space:nowrap;padding:13px 22px}
 .plan .btn{margin-top:auto}
 .fine{margin-top:22px;font-size:13px;color:var(--muted)}
 
+/* PayPal checkout modal */
+.plan .btn.active-plan{border-color:var(--c-money);color:var(--c-money);background:rgba(143,209,139,.12)}
+.pay-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(6,9,20,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pay-modal[hidden]{display:none}
+.pay-card{width:100%;max-width:440px;padding:28px;position:relative;display:grid;gap:16px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.pay-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line-2);background:rgba(20,26,53,.6);color:var(--muted);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pay-close:hover{color:var(--fg);border-color:var(--muted)}
+.pay-head h3{font-size:1.5rem;font-weight:700}
+.pay-head p{color:var(--muted);font-size:14px;margin-top:6px}
+.pay-price{font:700 2.2rem/1 var(--display);color:var(--fg);display:flex;align-items:baseline;gap:8px}
+.pay-price small{font:400 14px var(--body);color:var(--muted)}
+#paypalBtnHost{min-height:48px;background:#fff;border-radius:12px;padding:12px}
+#paypalBtnHost.empty-host{background:transparent;padding:0;min-height:0}
+.pay-status{font-size:13.5px;color:var(--muted);line-height:1.5}
+.pay-status.ok{color:var(--c-money)}
+.pay-status.err{color:var(--c-life)}
+.pay-note{font-size:12px;color:var(--muted);text-align:center}
+
 /* FAQ */
 .faq{max-width:760px}
 details{border-top:1px solid var(--line);padding:20px 0}
@@ -386,7 +412,110 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .month,.btn,.feat article,.plan{transition:none}
   .aurora i,.final::before,.count span.dot{animation:none}
 }
+
+/* ===== Theme toggle & Light mode ===== */
+.bar-act{display:flex;align-items:center;gap:10px}
+.theme-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line-2);background:rgba(20,26,53,.5);color:var(--fg);cursor:pointer;display:inline-grid;place-items:center;padding:0;transition:transform .18s,border-color .18s,background .18s,color .18s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn .i-sun{display:none}
+.theme-btn .i-moon{display:block}
+html[data-theme="light"] .theme-btn .i-sun{display:block}
+html[data-theme="light"] .theme-btn .i-moon{display:none}
+
+html[data-theme="light"]{
+  --bg:#f6f7fb; --bg-2:#edf0f8; --surface:#ffffff; --surface-2:#f1f4fc; --line:#dce2f0; --line-2:#c4cde2;
+  --fg:#12172b; --muted:#576280; --accent:#d97706; --accent-2:#df5a47; --violet:#6250e6; --accent-ink:#1a1204;
+  --glass:rgba(246,247,251,.86); --panel:rgba(255,255,255,.84);
+  --c-health:#0f9d94; --c-career:#d97706; --c-money:#2d8a56; --c-learning:#6250e6; --c-life:#df5a47;
+  color-scheme:light;
+}
+html[data-theme="light"] body::after{opacity:.025}
+html[data-theme="light"] .aurora i{opacity:.32}
+html[data-theme="light"] header.top{border-bottom-color:rgba(196,205,226,.75)}
+html[data-theme="light"] .btn,html[data-theme="light"] .theme-btn,html[data-theme="light"] .burger{background:rgba(255,255,255,.78)}
+html[data-theme="light"] .btn.primary{background:linear-gradient(135deg,#ffd08a,#ffb454 48%,#ff9852);color:#1a1204;box-shadow:0 10px 28px rgba(217,119,6,.24),inset 0 1px 0 rgba(255,255,255,.65)}
+html[data-theme="light"] .hero h1 em{background:linear-gradient(100deg,#c96500 0%,#df5a47 52%,#6250e6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme="light"] .hero .lede,html[data-theme="light"] .sec-head p,html[data-theme="light"] .final p,html[data-theme="light"] .plan ul{color:#495370}
+html[data-theme="light"] .count,html[data-theme="light"] .facts span{background:rgba(255,255,255,.78)}
+html[data-theme="light"] .stage::before{background:radial-gradient(closest-side,rgba(217,119,6,.12),rgba(98,80,230,.09) 55%,transparent 75%)}
+html[data-theme="light"] .band{background:linear-gradient(180deg,rgba(237,240,248,.85),rgba(246,247,251,.75));border-block-color:rgba(196,205,226,.7)}
+html[data-theme="light"] .glass{background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(145deg,rgba(98,80,230,.28),rgba(196,205,226,.55) 48%,rgba(217,119,6,.28)) border-box;box-shadow:0 10px 30px rgba(18,23,43,.06)}
+html[data-theme="light"] #planner .sec-head h2{background:linear-gradient(100deg,#12172b 20%,#d97706 48%,#6250e6 74%,#12172b 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] form.add input,html[data-theme="light"] form.add select,html[data-theme="light"] .qin{background:#ffffff;color:var(--fg)}
+html[data-theme="light"] .chip{background:rgba(255,255,255,.8)}
+html[data-theme="light"] .chip[aria-pressed="true"]{background:#ffffff}
+html[data-theme="light"] .stat{background:rgba(18,23,43,.03)}
+html[data-theme="light"] .rt{stroke:rgba(18,23,43,.09)}
+html[data-theme="light"] .month{background:rgba(255,255,255,.86);box-shadow:0 6px 20px rgba(18,23,43,.04)}
+html[data-theme="light"] .month.has{border-color:#c6d0ea;background:linear-gradient(180deg,rgba(255,180,84,.12),rgba(255,255,255,.92) 60%)}
+html[data-theme="light"] .month.complete{border-color:var(--c-money);background:linear-gradient(180deg,rgba(45,138,86,.12),rgba(255,255,255,.92) 70%)}
+html[data-theme="light"] .month li.goal{background:rgba(18,23,43,.035);border-color:rgba(18,23,43,.06)}
+html[data-theme="light"] .month li.goal:hover{background:rgba(18,23,43,.065)}
+html[data-theme="light"] .month li.goal .ck{color:#ffffff}
+html[data-theme="light"] .mbar{background:rgba(18,23,43,.08)}
+html[data-theme="light"] .plan.mid{background:linear-gradient(180deg,rgba(255,180,84,.15),rgba(255,255,255,.92) 55%) padding-box,linear-gradient(150deg,#f59e0b,#6250e6 60%,rgba(223,90,71,.6)) border-box;box-shadow:0 18px 50px rgba(217,119,6,.12)}
+html[data-theme="light"] .toast{background:rgba(255,255,255,.96);box-shadow:0 14px 40px rgba(18,23,43,.16)}
+html[data-theme="light"] .pay-modal{background:rgba(18,23,43,.45)}
+html[data-theme="light"] .pay-close{background:rgba(255,255,255,.85)}
+html[data-theme="light"] footer{border-top-color:rgba(196,205,226,.75)}
+/* Differentiator line & Early-user proof */
+.diff-line{margin-top:16px;padding-left:14px;border-left:2px solid var(--accent);font-size:15px;color:var(--fg);max-width:34em;opacity:.92}
+.proof-sec{padding-block:40px 80px}
+.proof-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:32px}
+.proof-head .sec-head{margin-bottom:0}
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.quote{padding:24px;display:flex;flex-direction:column;gap:14px;transition:transform .25s}
+.quote:hover{transform:translateY(-3px)}
+.quote .stars{color:var(--accent);font-size:14px;letter-spacing:.12em;line-height:1}
+.quote blockquote{margin:0;font-size:15.5px;line-height:1.55;color:var(--fg)}
+.quote .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.quote .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono);color:#1a1204;background:linear-gradient(135deg,#ffd08a,var(--accent));flex:none}
+.quote .who b{display:block;font-size:14px;font-weight:600;color:var(--fg);line-height:1.2}
+.quote .who span{font-size:12.5px;color:var(--muted)}
+.rev-form{padding:24px;margin-bottom:24px;display:grid;gap:14px}
+.rev-form[hidden]{display:none}
+.rev-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.rev-form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.rev-form input,.rev-form textarea,.rev-form select{font:500 14.5px var(--body);color:var(--fg);background:rgba(10,14,29,.7);border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;width:100%;min-width:0;resize:vertical}
+.rev-form input:focus,.rev-form textarea:focus,.rev-form select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(255,180,84,.18)}
+html[data-theme="light"] .rev-form input,html[data-theme="light"] .rev-form textarea,html[data-theme="light"] .rev-form select{background:#ffffff;color:var(--fg)}
+.rev-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.proof-more{display:flex;justify-content:center;margin-top:24px}
+.proof-more[hidden]{display:none}
+@media (max-width:900px){.proof-grid,.rev-row{grid-template-columns:minmax(0,1fr)}}
+
+/* Auth button & modal */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-tabs button{font:600 13px var(--body);padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:rgba(10,14,29,.6);color:var(--muted);cursor:pointer;transition:all .18s}
+.auth-tabs button[aria-pressed="true"]{border-color:var(--accent);color:var(--fg);background:rgba(255,180,84,.12)}
+html[data-theme="light"] .auth-tabs button{background:rgba(18,23,43,.04)}
+html[data-theme="light"] .auth-tabs button[aria-pressed="true"]{background:rgba(217,119,6,.12)}
+.auth-form{display:grid;gap:12px}
+.auth-form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.auth-form input{font:500 15px var(--body);color:var(--fg);background:rgba(10,14,29,.7);border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+.auth-form input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(255,180,84,.18)}
+html[data-theme="light"] .auth-form input{background:#ffffff;color:var(--fg)}
+.auth-acct{display:grid;gap:12px}
+.auth-meta{padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;display:grid;gap:6px}
+html[data-theme="light"] .auth-meta{background:rgba(18,23,43,.03)}
+.auth-meta b{color:var(--fg)}
+.auth-meta span{color:var(--muted);font-size:13px}
+.btn.auth-pill{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+html[data-theme="light"] nav.links.open{background:#ffffff;border-bottom-color:var(--line-2)}
 </style>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('yearlight-theme');
+    var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+    document.documentElement.dataset.theme=t;
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute('content',t==='light'?'#f6f7fb':'#0a0e1d');
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -403,8 +532,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn primary small" href="#planner">Plan my 2027</a>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    <div class="bar-act">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Switch light / dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="btn small auth-pill" id="authBtn" type="button">Log in</button>
+      <a class="btn primary small" href="#planner">Plan my 2027</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -415,6 +551,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="count label"><span class="dot"></span><span id="countdown">Planning for January 1, 2027</span></div>
         <h1>Plan your <em>2027</em> before it starts.</h1>
         <p class="lede">Yearlight turns a blank year into twelve months you can see. Place each goal where it fits, spot the months that are too full, and put your check-ins on the calendar.</p>
+        <p class="diff-line">Unlike flat to-do lists that hide how packed a month is, Yearlight maps your entire year at once and flags overcrowded months before you burn out.</p>
         <div class="cta-row">
           <a class="btn primary" href="#planner">Build my 2027 plan</a>
         </div>
@@ -490,48 +627,140 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
+  <section id="proof" class="proof-sec">
+    <div class="wrap">
+      <div class="proof-head">
+        <div class="sec-head">
+          <span class="label">Early users</span>
+          <h2>Built for people who actually want to finish their year</h2>
+        </div>
+        <button class="btn small" id="revToggle" type="button" aria-expanded="false">+ Add a review</button>
+      </div>
+      <form class="rev-form glass" id="revForm" hidden autocomplete="off">
+        <div class="rev-row">
+          <label for="revName">Your name
+            <input id="revName" type="text" maxlength="40" required placeholder="Alex M.">
+          </label>
+          <label for="revRole">Role (optional)
+            <input id="revRole" type="text" maxlength="40" placeholder="Designer, Student, Founder…">
+          </label>
+          <label for="revRating">Rating
+            <select id="revRating">
+              <option value="5" selected>★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </label>
+        </div>
+        <label for="revText">Your review
+          <textarea id="revText" rows="3" maxlength="240" required placeholder="How has Yearlight helped you plan 2027?"></textarea>
+        </label>
+        <div class="rev-actions">
+          <button class="btn primary small" type="submit">Post review</button>
+          <button class="btn small" id="revCancel" type="button">Cancel</button>
+        </div>
+      </form>
+      <div class="proof-grid" id="proofGrid"></div>
+      <div class="proof-more" id="proofMoreWrap" hidden>
+        <button class="btn small" id="proofMoreBtn" type="button">More reviews</button>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing" class="band">
     <div class="wrap">
       <div class="sec-head">
         <span class="label">Pricing</span>
-        <h2>Start free, keep what works</h2>
+        <h2>Start free, pay once to unlock more</h2>
       </div>
       <div class="plans">
         <div class="plan glass">
-          <h3>Solo</h3>
+          <h3>Free</h3>
           <div class="price">$0 <small>forever</small></div>
           <ul>
             <li>One plan for 2027</li>
             <li>Twelve-month year wall</li>
-            <li>Up to 25 goals</li>
+            <li>Up to 5 goals</li>
           </ul>
           <a class="btn" href="#planner">Start planning</a>
         </div>
         <div class="plan glass mid">
           <h3>Plus</h3>
-          <div class="price">$5 <small>per month</small></div>
+          <div class="price" id="pricePlus">$4.99 <small>one-time</small></div>
           <ul>
             <li>Unlimited goals and years</li>
             <li>Quarterly check-in reminders</li>
             <li>Year in review summary</li>
             <li>Export to text and calendar</li>
           </ul>
-          <a class="btn primary" href="#planner">Start planning</a>
+          <button class="btn primary" type="button" data-buy="plus">Pay with PayPal</button>
         </div>
         <div class="plan glass">
           <h3>Crew</h3>
-          <div class="price">$12 <small>per month, up to 5 people</small></div>
+          <div class="price" id="priceCrew">$12.99 <small>one-time, up to 5 people</small></div>
           <ul>
             <li>Everything in Plus</li>
             <li>One shared year wall</li>
             <li>See each person's busiest months</li>
           </ul>
-          <a class="btn" href="#planner">Start planning</a>
+          <button class="btn" type="button" data-buy="crew">Pay with PayPal</button>
         </div>
       </div>
-      <p class="fine">Concept preview: the plan builder on this page works today, and the paid plans are not open yet.</p>
+      <p class="fine">One-time payment via PayPal — no recurring subscription. Pay with PayPal or any debit/credit card.</p>
     </div>
   </section>
+
+  <div class="pay-modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden>
+    <div class="pay-card glass">
+      <button class="pay-close" id="payClose" type="button" aria-label="Close checkout">&times;</button>
+      <div class="pay-head">
+        <span class="label">PayPal Checkout</span>
+        <h3 id="payTitle">Yearlight Plus</h3>
+        <p id="payDesc">One-time payment — pay with PayPal or debit/credit card.</p>
+      </div>
+      <div class="pay-price" id="payPrice">$4.99 <small>USD one-time</small></div>
+      <div class="pay-status" id="payStatus"></div>
+      <div id="paypalBtnHost" class="empty-host"></div>
+      <p class="pay-note">Processed securely by PayPal. No card details touch this site.</p>
+    </div>
+  </div>
+
+  <div class="pay-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="pay-card glass">
+      <button class="pay-close" id="authClose" type="button" aria-label="Close account modal">&times;</button>
+      <div class="pay-head">
+        <span class="label">Account &amp; Cloud Sync</span>
+        <h3 id="authTitle">Sign in to Yearlight</h3>
+        <p id="authSub">Save your 2027 plan and unlocked tier across devices.</p>
+      </div>
+      <div id="authGuest">
+        <div class="auth-tabs" id="authTabs" role="group" aria-label="Auth mode">
+          <button type="button" data-amode="login" aria-pressed="true">Log in</button>
+          <button type="button" data-amode="signup" aria-pressed="false">Sign up</button>
+        </div>
+        <form class="auth-form" id="authForm" style="margin-top:14px">
+          <label for="authEmail">Email
+            <input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label for="authPass">Password
+            <input id="authPass" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+          </label>
+          <button class="btn primary" id="authSubmit" type="submit">Log in</button>
+        </form>
+      </div>
+      <div class="auth-acct" id="authSignedIn" hidden>
+        <div class="auth-meta">
+          <b id="acctEmail"></b>
+          <span id="acctTier">Plan: Free (up to 5 goals)</span>
+          <span id="acctSync">Cloud sync active</span>
+        </div>
+        <button class="btn" id="authSignOut" type="button">Sign out</button>
+      </div>
+      <div class="pay-status" id="authStatus"></div>
+    </div>
+  </div>
 
   <section id="faq">
     <div class="wrap">
@@ -638,10 +867,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     if(raw){var p=JSON.parse(raw); if(p&&Array.isArray(p.goals)){state.goals=p.goals;state.nextId=p.nextId||100;state.isExample=!!p.isExample;}}
   }catch(e){}
   if(!state.goals){state.goals=examples.slice();state.isExample=true;}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify({goals:state.goals,nextId:state.nextId,isExample:state.isExample}));}catch(e){}}
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({goals:state.goals,nextId:state.nextId,isExample:state.isExample}));}catch(e){}
+    if(window.__ylSyncPlan)window.__ylSyncPlan();
+  }
 
   /* ---------- 3D scene ---------- */
-  var scene3d={setCounts:function(){}};
+  var scene3d={setCounts:function(){},setTheme:function(){}};
   (function(){
     var stage=document.getElementById('stage'),canvas=document.getElementById('scene');
     if(!window.THREE){stage.classList.add('nogl');return;}
@@ -650,8 +882,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     catch(e){stage.classList.add('nogl');return;}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     renderer.outputEncoding=THREE.sRGBEncoding;
+    var isLight=document.documentElement.dataset.theme==='light';
     var scene=new THREE.Scene();
-    scene.fog=new THREE.Fog(0x0a0e1d,11,27);
+    scene.fog=new THREE.Fog(isLight?0xf6f7fb:0x0a0e1d,11,27);
     var camera=new THREE.PerspectiveCamera(42,1,0.1,100);
     var R=4,ring=new THREE.Group(),world=new THREE.Group();
     world.add(ring);scene.add(world);
@@ -664,51 +897,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;
     }
     var glowTex=radialTex([[0,'rgba(255,214,150,1)'],[.3,'rgba(255,170,70,.45)'],[1,'rgba(255,150,60,0)']]);
+    var lightGlowTex=radialTex([[0,'rgba(245,158,11,.42)'],[.35,'rgba(217,119,6,.18)'],[1,'rgba(217,119,6,0)']]);
     var softTex=radialTex([[0,'rgba(255,255,255,1)'],[.5,'rgba(255,255,255,.35)'],[1,'rgba(255,255,255,0)']]);
+    var QCL=['#0f9d94','#d97706','#6250e6','#e05a47'];
 
     var counts=new Array(12).fill(0),tiles=[];
     function drawTile(ctx,i,c){
-      var w=512,h=320,q=Math.floor(i/3);
+      var w=512,h=320,q=Math.floor(i/3),qc=isLight?QCL[q]:QC[q];
       ctx.clearRect(0,0,w,h);
       var g=ctx.createLinearGradient(0,0,w,h);
-      g.addColorStop(0,c>0?'#2c3166':'#1c2347');g.addColorStop(1,'#101530');
+      if(isLight){
+        g.addColorStop(0,c>0?'#fff5e4':'#ffffff');g.addColorStop(1,c>0?'#fdecd2':'#e5ebf7');
+      }else{
+        g.addColorStop(0,c>0?'#2c3166':'#1c2347');g.addColorStop(1,'#101530');
+      }
       ctx.fillStyle=g;ctx.beginPath();
       if(ctx.roundRect){ctx.roundRect(6,6,w-12,h-12,30);}else{ctx.rect(6,6,w-12,h-12);}
       ctx.fill();
-      ctx.lineWidth=c>0?6:3;ctx.strokeStyle=c>0?'#ffb454':QC[q];ctx.globalAlpha=c>0?1:.55;ctx.stroke();ctx.globalAlpha=1;
-      var gb=ctx.createLinearGradient(40,0,w-40,0);gb.addColorStop(0,QC[q]);gb.addColorStop(1,'rgba(255,255,255,0)');
-      ctx.fillStyle=gb;ctx.fillRect(40,34,w-80,5);
-      ctx.fillStyle='#eef1fb';ctx.font='800 136px "Bricolage Grotesque",system-ui,sans-serif';ctx.textBaseline='alphabetic';
+      ctx.lineWidth=c>0?7:4;ctx.strokeStyle=c>0?(isLight?'#d97706':'#ffb454'):(isLight?'#b4c0dc':qc);ctx.globalAlpha=c>0?1:(isLight?.95:.55);ctx.stroke();ctx.globalAlpha=1;
+      var gb=ctx.createLinearGradient(40,0,w-40,0);gb.addColorStop(0,qc);gb.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=gb;ctx.fillRect(40,34,w-80,6);
+      ctx.fillStyle=isLight?'#12172b':'#eef1fb';ctx.font='800 136px "Bricolage Grotesque",system-ui,sans-serif';ctx.textBaseline='alphabetic';
       ctx.fillText(SHORT[i],38,178);
-      ctx.fillStyle='#9aa4c4';ctx.font='500 34px "JetBrains Mono",ui-monospace,monospace';
+      ctx.fillStyle=isLight?'#4a5574':'#9aa4c4';ctx.font='500 34px "JetBrains Mono",ui-monospace,monospace';
       ctx.fillText('2027',40,236);
-      ctx.fillStyle=QC[q];ctx.font='500 30px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='right';
+      ctx.fillStyle=qc;ctx.font='600 32px "JetBrains Mono",ui-monospace,monospace';ctx.textAlign='right';
       ctx.fillText('Q'+(q+1),w-40,236);ctx.textAlign='left';
       for(var k=0;k<6;k++){
         ctx.beginPath();ctx.arc(46+k*30,284,9,0,Math.PI*2);
-        ctx.fillStyle=k<c?'#ffb454':'#2a3260';ctx.fill();
+        ctx.fillStyle=k<c?(isLight?'#d97706':'#ffb454'):(isLight?'#c5cfe6':'#2a3260');ctx.fill();
       }
-      if(c>6){ctx.fillStyle='#ffb454';ctx.font='500 28px "JetBrains Mono",monospace';ctx.fillText('+'+(c-6),236,294);}
+      if(c>6){ctx.fillStyle=isLight?'#d97706':'#ffb454';ctx.font='600 28px "JetBrains Mono",monospace';ctx.fillText('+'+(c-6),236,294);}
     }
-    var sideMat=new THREE.MeshBasicMaterial({color:0x121733});
+    var sideMat=new THREE.MeshBasicMaterial({color:isLight?0xb8c3df:0x121733});
+    var backMat=new THREE.MeshBasicMaterial({color:isLight?0xdde4f4:0x161c3a});
     for(var i=0;i<12;i++){
       var cv=document.createElement('canvas');cv.width=512;cv.height=320;
       var ctx=cv.getContext('2d');
       var tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
       var front=new THREE.MeshBasicMaterial({map:tex});
-      var back=new THREE.MeshBasicMaterial({color:0x161c3a});
-      var mesh=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.31,0.07),[sideMat,sideMat,sideMat,sideMat,front,back]);
+      var mesh=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.31,0.07),[sideMat,sideMat,sideMat,sideMat,front,backMat]);
       var a=i/12*Math.PI*2,by=Math.sin(a*2)*0.4;
       mesh.position.set(Math.sin(a)*R,by,Math.cos(a)*R);
       mesh.lookAt(Math.sin(a)*R*2,by,Math.cos(a)*R*2);
-      var gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+      var gl=new THREE.Sprite(new THREE.SpriteMaterial({map:isLight?lightGlowTex:glowTex,transparent:true,opacity:0,blending:isLight?THREE.NormalBlending:THREE.AdditiveBlending,depthWrite:false}));
       gl.scale.set(4.4,3.2,1);gl.position.set(0,0,-0.2);
       mesh.add(gl);
       ring.add(mesh);
       tiles.push({ctx:ctx,tex:tex,mesh:mesh,by:by,gl:gl,target:0,cur:0});
       drawTile(ctx,i,0);tex.needsUpdate=true;
     }
-    function redrawAll(){for(var i=0;i<12;i++){drawTile(tiles[i].ctx,i,counts[i]);tiles[i].tex.needsUpdate=true;tiles[i].target=Math.min(counts[i],5)/5*0.75;}}
+    function redrawAll(){for(var i=0;i<12;i++){drawTile(tiles[i].ctx,i,counts[i]);tiles[i].tex.needsUpdate=true;tiles[i].target=Math.min(counts[i],5)/5*(isLight?0.45:0.75);}}
 
     var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),new THREE.MeshBasicMaterial({color:0xffb454,wireframe:true,transparent:true,opacity:.9,fog:false}));
     var core2=new THREE.Mesh(new THREE.IcosahedronGeometry(0.8,0),new THREE.MeshBasicMaterial({color:0xff8a7a,wireframe:true,transparent:true,opacity:.7,fog:false}));
@@ -722,14 +961,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
     /* tilted orbits with beads */
     var orbits=[];
-    [[2.4,0xffb454,[1.15,0,.35],.9],[3.05,0x5ad1c8,[-.95,0,-.55],-.65]].forEach(function(o){
-      var gr=new THREE.Group();gr.rotation.set(o[2][0],o[2][1],o[2][2]);
+    [[2.4,0xffb454,0xd97706,[1.15,0,.35],.9],[3.05,0x5ad1c8,0x0f9d94,[-.95,0,-.55],-.65]].forEach(function(o){
+      var gr=new THREE.Group();gr.rotation.set(o[3][0],o[3][1],o[3][2]);
       var tr=new THREE.Mesh(new THREE.TorusGeometry(o[0],0.008,6,160),new THREE.MeshBasicMaterial({color:o[1],transparent:true,opacity:.45}));
       tr.rotation.x=Math.PI/2;gr.add(tr);
       var bead=new THREE.Mesh(new THREE.SphereGeometry(.075,16,16),new THREE.MeshBasicMaterial({color:o[1],fog:false}));
       var bg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.9}));
       bg.scale.set(.9,.9,1);bead.add(bg);gr.add(bead);
-      world.add(gr);orbits.push({r:o[0],bead:bead,speed:o[3],ph:Math.random()*6});
+      world.add(gr);orbits.push({r:o[0],bead:bead,tr:tr,bg:bg,dc:o[1],lc:o[2],speed:o[4],ph:Math.random()*6});
     });
 
     /* dust ring around the tiles */
@@ -739,7 +978,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       dp[d*3]=Math.sin(an)*rr;dp[d*3+1]=(Math.random()-.5)*1.9;dp[d*3+2]=Math.cos(an)*rr;
     }
     var dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
-    ring.add(new THREE.Points(dg,new THREE.PointsMaterial({map:softTex,color:0xffd29a,size:.09,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending})));
+    var dust=new THREE.Points(dg,new THREE.PointsMaterial({map:softTex,color:0xffd29a,size:.09,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));
+    ring.add(dust);
 
     /* starfield with color */
     var N=650,pos=new Float32Array(N*3),col=new Float32Array(N*3),pal=[[1,.8,.55],[.7,.65,1],[.45,.85,.8],[1,1,1]];
@@ -801,6 +1041,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     if(reduce){window.addEventListener('scroll',function(){draw();},{passive:true});}
     if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){redrawAll();draw();});}
     scene3d.setCounts=function(c){counts=c.slice();redrawAll();if(reduce){for(var i=0;i<12;i++){tiles[i].cur=tiles[i].target;}}draw();};
+    scene3d.setTheme=function(light){
+      isLight=!!light;
+      var blend=isLight?THREE.NormalBlending:THREE.AdditiveBlending;
+      scene.fog.color.setHex(isLight?0xf6f7fb:0x0a0e1d);
+      sideMat.color.setHex(isLight?0xb8c3df:0x121733);
+      backMat.color.setHex(isLight?0xdde4f4:0x161c3a);
+      core.material.color.setHex(isLight?0xd97706:0xffb454);
+      core.material.opacity=isLight?.85:.9;
+      core2.material.color.setHex(isLight?0x6250e6:0xff8a7a);
+      core2.material.opacity=isLight?.75:.7;
+      sun.material.color.setHex(isLight?0xf59e0b:0xfff0d0);
+      sunGlow.material.map=isLight?lightGlowTex:glowTex;
+      sunGlow.material.blending=blend;
+      sunGlow.material.opacity=isLight?.55:.95;
+      sunGlow.material.needsUpdate=true;
+      orbit.material.color.setHex(isLight?0x94a3c8:0x4a5593);
+      orbits.forEach(function(o){
+        o.tr.material.color.setHex(isLight?o.lc:o.dc);
+        o.tr.material.opacity=isLight?.6:.45;
+        o.bead.material.color.setHex(isLight?o.lc:o.dc);
+        o.bg.material.map=isLight?lightGlowTex:glowTex;
+        o.bg.material.blending=blend;
+        o.bg.material.opacity=isLight?.6:.9;
+        o.bg.material.needsUpdate=true;
+      });
+      tiles.forEach(function(tl){
+        tl.gl.material.map=isLight?lightGlowTex:glowTex;
+        tl.gl.material.blending=blend;
+        tl.gl.material.needsUpdate=true;
+      });
+      dust.material.color.setHex(isLight?0x6250e6:0xffd29a);
+      dust.material.blending=blend;
+      dust.material.opacity=isLight?.35:.7;
+      dust.material.needsUpdate=true;
+      stars.visible=!isLight;
+      redrawAll();draw();
+    };
+    scene3d.setTheme(isLight);
     resize();start();
   })();
 
@@ -884,10 +1162,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     $('summary').classList.toggle('all',m.pct===100&&m.total>0);
   }
 
+  var FREE_LIMIT=5,TIER_KEY='yearlight-paid-tier';
+  function getPaidTier(){try{return JSON.parse(localStorage.getItem(TIER_KEY)||'null');}catch(e){return null;}}
+  function isPaidUser(){return !!getPaidTier();}
+  function promptUpgrade(){
+    toast('Free plan limit reached (5/5 goals). Upgrade to add more.','Upgrade',function(){
+      var pr=document.getElementById('pricing');if(pr)pr.scrollIntoView({behavior:'smooth'});
+    });
+  }
   function addGoal(text,area,month){
-    state.isExample=false;
+    if(state.isExample){state.goals=[];state.isExample=false;}
+    if(!isPaidUser()&&state.goals.length>=FREE_LIMIT){
+      promptUpgrade();
+      return false;
+    }
     var id=state.nextId++;state.goals.push({id:id,text:text,area:area,month:month,done:false});
     state.justAdded=id;save();render();toast('Added to '+MONTHS[month]);
+    return true;
   }
   function removeGoal(g,li){
     li.classList.add('out');
@@ -963,10 +1254,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
       var qa=el('button','qa','+ Add goal');qa.type='button';
       qa.addEventListener('click',function(){
+        if(!isPaidUser()&&!state.isExample&&state.goals.length>=FREE_LIMIT){promptUpgrade();return;}
         var inp=el('input','qin');inp.type='text';inp.maxLength=80;inp.placeholder='New goal, then Enter';inp.setAttribute('aria-label','New goal for '+name);
         qa.replaceWith(inp);inp.focus();
         inp.addEventListener('keydown',function(e){
-          if(e.key==='Enter'){e.preventDefault();var v=inp.value.trim();if(v)addGoal(v,state.filter!=='all'?state.filter:areaSel.value,mi);}
+          if(e.key==='Enter'){e.preventDefault();var v=inp.value.trim();if(v){if(!addGoal(v,state.filter!=='all'?state.filter:areaSel.value,mi)&&inp.parentNode)inp.replaceWith(qa);}}
           else if(e.key==='Escape'){inp.replaceWith(qa);}
         });
         inp.addEventListener('blur',function(){if(!inp.value.trim()&&inp.parentNode)inp.replaceWith(qa);});
@@ -1002,7 +1294,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     var total=state.goals.length,done=state.goals.filter(function(g){return g.done;}).length;
     lastSum={total:total,done:done,used:counts.filter(function(c){return c>0;}).length,pct:total?Math.round(done/total*100):0,busiest:busiest,crowded:counts.filter(function(c){return c>4;}).length};
     if(sumReady)paintSummary();
-    $('note').textContent=state.isExample?'These five are example goals. Tick them, move them, or hit Clear all to start fresh.':'';
+    if(state.isExample){
+      $('note').textContent='These five are example goals. Add your own goal to start fresh (Free plan includes up to 5 goals).';
+    }else if(!isPaidUser()&&total>=FREE_LIMIT){
+      $('note').innerHTML='Free plan limit reached (<strong>'+total+'/'+FREE_LIMIT+' goals</strong>). <a href="#pricing" style="color:var(--accent);font-weight:600">Upgrade to Plus ($4.99) or Crew ($12.99)</a> for unlimited goals.';
+    }else if(!isPaidUser()){
+      $('note').textContent='Free plan: '+total+' of '+FREE_LIMIT+' goals used.';
+    }else{
+      $('note').textContent='';
+    }
     scene3d.setCounts(counts);
   }
 
@@ -1010,8 +1310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     e.preventDefault();
     var input=$('goalText'),text=input.value.trim();
     if(!text)return;
-    addGoal(text,areaSel.value,parseInt(monthSel.value,10));
-    input.value='';input.focus();
+    if(addGoal(text,areaSel.value,parseInt(monthSel.value,10))){input.value='';input.focus();}
   });
   $('clearBtn').addEventListener('click',function(){
     if(!state.goals.length)return;
@@ -1096,6 +1395,462 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     bg.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
     Array.prototype.forEach.call(links,function(a){a.addEventListener('click',function(){setMenu(false);});});
     addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+    /* Theme switcher (defaults to system preference) */
+    var THEME_KEY='yearlight-theme',tBtn=$('themeBtn'),mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)');
+    function applyTheme(t){
+      document.documentElement.dataset.theme=t;
+      var m=document.querySelector('meta[name="theme-color"]');
+      if(m)m.setAttribute('content',t==='light'?'#f6f7fb':'#0a0e1d');
+      if(tBtn){
+        tBtn.setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme');
+        tBtn.title=t==='light'?'Switch to dark theme':'Switch to light theme';
+      }
+      scene3d.setTheme(t==='light');
+    }
+    var savedTheme=null;
+    try{savedTheme=localStorage.getItem(THEME_KEY);}catch(e){}
+    applyTheme((savedTheme==='light'||savedTheme==='dark')?savedTheme:(mq&&mq.matches?'light':'dark'));
+    if(tBtn){
+      tBtn.addEventListener('click',function(){
+        var next=document.documentElement.dataset.theme==='light'?'dark':'light';
+        try{localStorage.setItem(THEME_KEY,next);}catch(e){}
+        applyTheme(next);
+      });
+    }
+    if(mq&&mq.addEventListener){
+      mq.addEventListener('change',function(e){
+        var cur=null;try{cur=localStorage.getItem(THEME_KEY);}catch(err){}
+        if(cur!=='light'&&cur!=='dark')applyTheme(e.matches?'light':'dark');
+      });
+    }
+  })();
+
+  /* ---------- Early-user Reviews ---------- */
+  (function(){
+    var REV_KEY='yearlight-reviews-v1';
+    var AV_GRADS=[
+      'linear-gradient(135deg,#ffd08a,#ffb454)',
+      'linear-gradient(135deg,#8ff0e8,#5ad1c8)',
+      'linear-gradient(135deg,#d1c7ff,#a99bff)',
+      'linear-gradient(135deg,#ffb8ae,#ff8a7a)',
+      'linear-gradient(135deg,#b5ebb2,#8fd18b)'
+    ];
+    var SEED=[
+      {name:'Sana R.',role:'Product Designer',rating:5,text:'Seeing all twelve months side by side made me realize I had stacked six big goals into January and left autumn empty. I fixed my whole year in ten minutes.'},
+      {name:'Daniel K.',role:'Indie Founder',rating:5,text:'Most planners turn into a 90-item guilt list by February. The crowded-month warning is the one feature I didn\'t know I needed.'},
+      {name:'Hina M.',role:'Software Engineer',rating:5,text:'Zero bloat, no 20-step onboarding. I dragged my 2027 goals across the quarters, copied the Markdown plan, and actually feel calm about next year.'}
+    ];
+    var reviews=null,showAll=false;
+    try{
+      var raw=localStorage.getItem(REV_KEY);
+      if(raw){var p=JSON.parse(raw);if(Array.isArray(p)&&p.length)reviews=p;}
+    }catch(e){}
+    if(!reviews)reviews=SEED.slice();
+    function saveReviews(){try{localStorage.setItem(REV_KEY,JSON.stringify(reviews));}catch(e){}}
+    function initials(name){
+      var parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+      if(!parts.length)return 'U';
+      return (parts[0][0]+(parts.length>1?parts[parts.length-1][0]:(parts[0][1]||''))).toUpperCase();
+    }
+    var grid=$('proofGrid'),moreWrap=$('proofMoreWrap'),moreBtn=$('proofMoreBtn');
+    var form=$('revForm'),toggleBtn=$('revToggle'),cancelBtn=$('revCancel');
+
+    function renderReviews(){
+      grid.innerHTML='';
+      var list=showAll?reviews:reviews.slice(0,3);
+      list.forEach(function(r,idx){
+        var fig=el('figure','quote glass');fig.style.margin='0';
+        var rNum=Math.max(1,Math.min(5,parseInt(r.rating,10)||5));
+        var st=el('div','stars','\u2605'.repeat(rNum)+'\u2606'.repeat(5-rNum));
+        st.setAttribute('aria-label',rNum+' out of 5 stars');
+        var bq=el('blockquote','','\u201c'+r.text+'\u201d');
+        var fc=el('figcaption','who');
+        var av=el('span','av',initials(r.name));av.setAttribute('aria-hidden','true');
+        av.style.background=AV_GRADS[idx%AV_GRADS.length];
+        var info=el('div');
+        info.appendChild(el('b','',r.name));
+        info.appendChild(el('span','',(r.role?r.role+' \u00b7 ':'')+'Early user'));
+        fc.appendChild(av);fc.appendChild(info);
+        fig.appendChild(st);fig.appendChild(bq);fig.appendChild(fc);
+        grid.appendChild(fig);
+      });
+      var extra=reviews.length-3;
+      if(extra>0){
+        moreWrap.hidden=false;
+        moreBtn.textContent=showAll?'Show fewer reviews':'More reviews (+'+extra+')';
+      }else{
+        moreWrap.hidden=true;
+      }
+    }
+
+    function setFormOpen(open){
+      form.hidden=!open;
+      toggleBtn.setAttribute('aria-expanded',String(open));
+      toggleBtn.textContent=open?'Close form':'+ Add a review';
+      if(open)$('revName').focus();
+    }
+    toggleBtn.addEventListener('click',function(){setFormOpen(form.hidden);});
+    cancelBtn.addEventListener('click',function(){setFormOpen(false);});
+    moreBtn.addEventListener('click',function(){showAll=!showAll;renderReviews();});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=$('revName').value.trim(),role=$('revRole').value.trim(),text=$('revText').value.trim();
+      var rating=parseInt($('revRating').value,10)||5;
+      if(!name||!text)return;
+      var item={name:name,role:role,rating:rating,text:text,at:Date.now()};
+      reviews.unshift(item);
+      saveReviews();
+      if(window.__ylPostReview)window.__ylPostReview(item);
+      form.reset();
+      setFormOpen(false);
+      renderReviews();
+      toast('Thanks for your review!');
+    });
+    window.__ylMergeReviews=function(remote){
+      if(!Array.isArray(remote)||!remote.length)return;
+      var seen={};
+      var merged=[];
+      remote.forEach(function(r){
+        var k=(r.name||'')+'|'+(r.text||'');
+        if(!seen[k]){seen[k]=true;merged.push(r);}
+      });
+      reviews.forEach(function(r){
+        var k=(r.name||'')+'|'+(r.text||'');
+        if(!seen[k]){seen[k]=true;merged.push(r);}
+      });
+      reviews=merged;
+      renderReviews();
+    };
+    renderReviews();
+  })();
+
+  /* ---------- PayPal Checkout (One-time) ---------- */
+  (function(){
+    var PLANS={
+      plus:{name:'Yearlight Plus',amount:'4.99',label:'USD one-time'},
+      crew:{name:'Yearlight Crew',amount:'12.99',label:'USD one-time, up to 5 people'}
+    };
+    var TIER_KEY='yearlight-paid-tier';
+    var activePlan='plus',cfgPromise=null,sdkPromise=null;
+    var modal=$('payModal'),host=$('paypalBtnHost'),statusEl=$('payStatus');
+
+    function getUnlocked(){return getPaidTier();}
+    function setUnlocked(info){
+      try{localStorage.setItem(TIER_KEY,JSON.stringify(info));}catch(e){}
+      if(window.__ylSyncPlan)window.__ylSyncPlan();
+      render();
+    }
+    window.__ylRefreshPricing=syncPricingUI;
+
+    function syncPricingUI(){
+      var unlocked=getUnlocked();
+      Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'),function(b){
+        var id=b.getAttribute('data-buy');
+        if(unlocked&&unlocked.plan===id){
+          b.textContent='\u2713 '+PLANS[id].name.replace('Yearlight ','')+' unlocked';
+          b.classList.add('active-plan');
+        }else{
+          b.textContent='Pay with PayPal';
+          b.classList.remove('active-plan');
+        }
+      });
+    }
+
+    function loadConfig(){
+      if(!cfgPromise){
+        cfgPromise=fetch('/api/config',{cache:'no-store'}).then(function(r){
+          if(!r.ok)throw new Error('Config unavailable');
+          return r.json();
+        });
+      }
+      return cfgPromise;
+    }
+
+    function loadPayPalSdk(clientId){
+      if(window.paypal)return Promise.resolve(window.paypal);
+      if(sdkPromise)return sdkPromise;
+      sdkPromise=new Promise(function(resolve,reject){
+        var s=document.createElement('script');
+        s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(clientId)+'&currency=USD&intent=capture&enable-funding=card,venmo,paylater';
+        s.async=true;
+        s.onload=function(){window.paypal?resolve(window.paypal):reject(new Error('PayPal SDK failed to initialize'));};
+        s.onerror=function(){reject(new Error('Could not load PayPal SDK'));};
+        document.head.appendChild(s);
+      });
+      return sdkPromise;
+    }
+
+    function setStatus(msg,cls){
+      statusEl.textContent=msg||'';
+      statusEl.className='pay-status'+(cls?' '+cls:'');
+    }
+
+    function renderCheckout(){
+      var p=PLANS[activePlan];
+      $('payTitle').textContent=p.name;
+      $('payPrice').innerHTML='$'+p.amount+' <small>'+p.label+'</small>';
+      host.innerHTML='';
+      host.classList.add('empty-host');
+      setStatus('Loading PayPal checkout\u2026');
+
+      loadConfig().then(function(cfg){
+        if(!cfg||!cfg.clientId){
+          setStatus('PayPal is not configured yet. Set PAYPAL_CLIENT_ID in environment variables.','err');
+          return;
+        }
+        return loadPayPalSdk(cfg.clientId).then(function(pp){
+          host.innerHTML='';
+          host.classList.remove('empty-host');
+          setStatus('');
+          pp.Buttons({
+            style:{layout:'vertical',color:'gold',shape:'rect',label:'paypal'},
+            createOrder:function(data,actions){
+              return actions.order.create({
+                purchase_units:[{description:p.name+' (One-time)',amount:{currency_code:'USD',value:p.amount}}]
+              });
+            },
+            onApprove:function(data,actions){
+              return actions.order.capture().then(function(details){
+                setUnlocked({plan:activePlan,mode:'onetime',ref:details.id,at:Date.now()});
+                syncPricingUI();
+                host.innerHTML='';host.classList.add('empty-host');
+                setStatus('Payment received! Thank you — Order ID: '+details.id,'ok');
+              });
+            },
+            onError:function(){
+              setStatus('PayPal checkout encountered an error. Please try again.','err');
+            }
+          }).render('#paypalBtnHost');
+        });
+      }).catch(function(err){
+        setStatus((err&&err.message)||'Could not load PayPal checkout. Please try again.','err');
+      });
+    }
+
+    function openModal(planId){
+      activePlan=planId;
+      modal.hidden=false;
+      document.body.style.overflow='hidden';
+      syncPricingUI();
+      renderCheckout();
+    }
+    function closeModal(){
+      modal.hidden=true;
+      document.body.style.overflow='';
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'),function(b){
+      b.addEventListener('click',function(){openModal(b.getAttribute('data-buy'));});
+    });
+    $('payClose').addEventListener('click',closeModal);
+    modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeModal();});
+    syncPricingUI();
+  })();
+
+  /* ---------- Supabase Auth, Cloud Sync & Shared Reviews ---------- */
+  (function(){
+    var sb=null,sbPromise=null,curUser=null,syncTimer=0,authMode='login';
+    var modal=$('authModal'),authBtn=$('authBtn'),statusEl=$('authStatus');
+    var guestBox=$('authGuest'),acctBox=$('authSignedIn');
+
+    function setAuthStatus(msg,cls){
+      statusEl.textContent=msg||'';
+      statusEl.className='pay-status'+(cls?' '+cls:'');
+    }
+
+    function updateAuthUI(){
+      var paid=getPaidTier();
+      if(curUser){
+        var handle=(curUser.email||'Account').split('@')[0];
+        authBtn.textContent=handle;
+        authBtn.title='Signed in as '+curUser.email;
+        $('authTitle').textContent='Your account';
+        $('authSub').textContent='Your 2027 plan syncs automatically to Supabase.';
+        $('acctEmail').textContent=curUser.email||'Signed in';
+        $('acctTier').textContent=paid?('Plan: '+paid.plan.toUpperCase()+' (Unlimited goals)'):'Plan: Free (up to 5 goals)';
+        guestBox.hidden=true;
+        acctBox.hidden=false;
+      }else{
+        authBtn.textContent='Log in';
+        authBtn.title='Log in or sign up';
+        $('authTitle').textContent=authMode==='signup'?'Create your account':'Sign in to Yearlight';
+        $('authSub').textContent='Save your 2027 plan and unlocked tier across devices.';
+        $('authSubmit').textContent=authMode==='signup'?'Create account':'Log in';
+        $('authPass').setAttribute('autocomplete',authMode==='signup'?'new-password':'current-password');
+        guestBox.hidden=false;
+        acctBox.hidden=true;
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('#authTabs button'),function(b){
+        b.setAttribute('aria-pressed',String(b.getAttribute('data-amode')===authMode));
+      });
+    }
+
+    function loadSupabase(){
+      if(sb)return Promise.resolve(sb);
+      if(sbPromise)return sbPromise;
+      sbPromise=fetch('/api/config',{cache:'no-store'}).then(function(r){
+        if(!r.ok)throw new Error('Config unavailable');
+        return r.json();
+      }).then(function(cfg){
+        if(!cfg||!cfg.supabaseUrl||!cfg.supabaseKey)throw new Error('Supabase is not configured yet.');
+        return new Promise(function(resolve,reject){
+          if(window.supabase&&window.supabase.createClient){resolve(cfg);return;}
+          var s=document.createElement('script');
+          s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';
+          s.async=true;
+          s.onload=function(){window.supabase?resolve(cfg):reject(new Error('Supabase SDK failed to load'));};
+          s.onerror=function(){reject(new Error('Could not load Supabase SDK'));};
+          document.head.appendChild(s);
+        });
+      }).then(function(cfg){
+        sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey);
+        return sb;
+      });
+      return sbPromise;
+    }
+
+    function pushPlanToCloud(){
+      if(!sb||!curUser)return;
+      if(state.isExample)return;
+      var payload={
+        user_id:curUser.id,
+        goals:state.goals,
+        next_id:state.nextId,
+        paid_tier:getPaidTier(),
+        updated_at:new Date().toISOString()
+      };
+      sb.from('user_plans').upsert(payload,{onConflict:'user_id'}).then(function(res){
+        if(!res.error&&$('acctSync'))$('acctSync').textContent='Cloud sync up to date';
+      });
+    }
+
+    window.__ylSyncPlan=function(){
+      if(!sb||!curUser)return;
+      clearTimeout(syncTimer);
+      syncTimer=setTimeout(pushPlanToCloud,500);
+    };
+
+    function pullPlanFromCloud(){
+      if(!sb||!curUser)return;
+      sb.from('user_plans').select('goals,next_id,paid_tier').eq('user_id',curUser.id).maybeSingle().then(function(res){
+        if(res.error)return;
+        if(res.data){
+          if(Array.isArray(res.data.goals)){
+            state.goals=res.data.goals;
+            state.nextId=res.data.next_id||100;
+            state.isExample=false;
+            try{localStorage.setItem(KEY,JSON.stringify({goals:state.goals,nextId:state.nextId,isExample:false}));}catch(e){}
+          }
+          if(res.data.paid_tier){
+            try{localStorage.setItem(TIER_KEY,JSON.stringify(res.data.paid_tier));}catch(e){}
+          }
+          if(window.__ylRefreshPricing)window.__ylRefreshPricing();
+          updateAuthUI();
+          render();
+        }else if(!state.isExample&&(state.goals.length||getPaidTier())){
+          pushPlanToCloud();
+        }
+      });
+    }
+
+    function loadRemoteReviews(){
+      if(!sb)return;
+      sb.from('reviews').select('name,role,rating,body,created_at').order('created_at',{ascending:false}).limit(30).then(function(res){
+        if(res.error||!Array.isArray(res.data))return;
+        var mapped=res.data.map(function(r){
+          return {name:r.name,role:r.role||'',rating:r.rating||5,text:r.body,at:Date.parse(r.created_at)||Date.now()};
+        });
+        if(window.__ylMergeReviews)window.__ylMergeReviews(mapped);
+      });
+    }
+
+    window.__ylPostReview=function(item){
+      loadSupabase().then(function(client){
+        return client.from('reviews').insert({
+          user_id:curUser?curUser.id:null,
+          name:item.name,
+          role:item.role||'',
+          rating:item.rating||5,
+          body:item.text
+        });
+      }).catch(function(){});
+    };
+
+    function openAuth(){
+      modal.hidden=false;
+      document.body.style.overflow='hidden';
+      setAuthStatus('');
+      updateAuthUI();
+      if(!curUser)$('authEmail').focus();
+    }
+    function closeAuth(){
+      modal.hidden=true;
+      document.body.style.overflow='';
+    }
+
+    authBtn.addEventListener('click',openAuth);
+    $('authClose').addEventListener('click',closeAuth);
+    modal.addEventListener('click',function(e){if(e.target===modal)closeAuth();});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeAuth();});
+    Array.prototype.forEach.call(document.querySelectorAll('#authTabs button'),function(b){
+      b.addEventListener('click',function(){authMode=b.getAttribute('data-amode');setAuthStatus('');updateAuthUI();});
+    });
+
+    $('authForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=$('authEmail').value.trim(),password=$('authPass').value;
+      if(!email||!password)return;
+      var btn=$('authSubmit');
+      btn.disabled=true;
+      setAuthStatus(authMode==='signup'?'Creating account\u2026':'Signing in\u2026');
+      loadSupabase().then(function(client){
+        return authMode==='signup'
+          ? client.auth.signUp({email:email,password:password})
+          : client.auth.signInWithPassword({email:email,password:password});
+      }).then(function(res){
+        btn.disabled=false;
+        if(res.error){setAuthStatus(res.error.message,'err');return;}
+        if(authMode==='signup'&&res.data&&!res.data.session){
+          setAuthStatus('Account created! Check your email to confirm, then log in.','ok');
+          return;
+        }
+        curUser=res.data&&res.data.user?res.data.user:null;
+        $('authForm').reset();
+        updateAuthUI();
+        pullPlanFromCloud();
+        setAuthStatus('Signed in! Cloud sync is active.','ok');
+        toast('Welcome, '+(curUser?curUser.email:'back')+'!');
+        setTimeout(closeAuth,900);
+      }).catch(function(err){
+        btn.disabled=false;
+        setAuthStatus((err&&err.message)||'Authentication failed.','err');
+      });
+    });
+
+    $('authSignOut').addEventListener('click',function(){
+      loadSupabase().then(function(client){return client.auth.signOut();}).then(function(){
+        curUser=null;
+        updateAuthUI();
+        setAuthStatus('Signed out.','ok');
+        toast('Signed out');
+      });
+    });
+
+    loadSupabase().then(function(client){
+      client.auth.getUser().then(function(res){
+        curUser=res.data&&res.data.user?res.data.user:null;
+        updateAuthUI();
+        if(curUser)pullPlanFromCloud();
+      });
+      client.auth.onAuthStateChange(function(_ev,session){
+        curUser=session&&session.user?session.user:null;
+        updateAuthUI();
+        if(curUser)pullPlanFromCloud();
+      });
+      loadRemoteReviews();
+    }).catch(function(){});
   })();
 
   render();

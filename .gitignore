@@ -1,2 +1,5 @@
 .vercel
+.env
+.env.*
+node_modules
 Yearlight 1.html
