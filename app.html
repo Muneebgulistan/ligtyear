@@ -70,6 +70,47 @@ section{padding-block:48px 64px}
 .sec-head h1,.sec-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-top:10px}
 .sec-head p{color:#a3acca;margin-top:10px;font-size:1.02rem}
 
+/* Analytics Tracker (Option B) */
+.tracker{display:grid;gap:16px;margin-bottom:26px}
+.kpi-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpi{padding:18px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(15,21,43,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:104px;transition:transform .18s,border-color .2s}
+.kpi:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.kpi span{font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.kpi strong{font:800 2.15rem/1 var(--display);color:var(--fg);letter-spacing:-.03em}
+.kpi.gold{background:linear-gradient(135deg,#ffe29f 0%,#ffb454 55%,#f59e0b 100%);border-color:transparent;box-shadow:0 12px 34px rgba(255,180,84,.26)}
+.kpi.gold span{color:rgba(26,18,4,.75);font-weight:600}
+.kpi.gold strong{color:#1a1204}
+.kpi.add-tile{cursor:pointer;border:1px dashed var(--line-2);background:rgba(20,26,53,.45);color:var(--fg);font:inherit}
+.kpi.add-tile:hover{border-color:var(--accent);background:rgba(255,180,84,.08)}
+.kpi.add-tile .plus{font:400 2rem/1 var(--display);color:var(--accent)}
+.trk-mid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.trk-card{padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.trk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trk-head h3{font-size:1.1rem;font-weight:600}
+.trk-legend{display:flex;gap:14px;font:500 11.5px var(--mono);color:var(--muted)}
+.trk-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.chart-wrap{position:relative;width:100%;height:210px}
+.chart-wrap svg{width:100%;height:100%;display:block;overflow:visible}
+.chart-tip{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:10px;background:linear-gradient(135deg,#ffe29f,#ffb454);color:#1a1204;font:700 12px var(--mono);box-shadow:0 8px 24px rgba(255,180,84,.35);pointer-events:none;white-space:nowrap;transition:opacity .18s}
+.trk-side{display:grid;gap:16px}
+.donut-row{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.donut-box{position:relative;width:86px;height:86px;flex:none}
+.donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-box span{position:absolute;inset:0;display:grid;place-items:center;font:700 1.25rem var(--display);color:var(--fg)}
+.area-bars{display:grid;gap:11px}
+.abar-row{display:grid;gap:5px}
+.abar-top{display:flex;justify-content:space-between;font-size:13px;color:var(--fg)}
+.abar-top small{font:500 11.5px var(--mono);color:var(--muted)}
+.abar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.abar-fill{height:100%;border-radius:999px;transition:width .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px var(--bar-c,var(--accent));background:var(--bar-c,var(--accent))}
+@media (max-width:1000px){
+  .kpi-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trk-mid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* Planner */
 .planner{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);column-gap:32px;row-gap:14px;align-items:center;padding:26px 28px}
@@ -191,7 +232,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap bar">
     <a class="brand" href="/"><i></i>Yearlight</a>
     <nav class="links" aria-label="Workspace">
-      <a href="#planner" class="act">2027 Planner</a>
+      <a href="#tracker" class="act">Tracker</a>
+      <a href="#planner">2027 Wall</a>
     </nav>
     <div class="bar-act">
       <button class="btn primary small" id="upgradeBtn" type="button">Upgrade</button>
@@ -206,9 +248,62 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <section id="planner">
     <div class="wrap">
       <div class="sec-head">
-        <span class="label">2027 Plan Builder</span>
-        <h1>Your 2027 Year Wall</h1>
-        <p>Add goals to each month, drag them to rebalance crowded months, and tick them off as you finish. Everything syncs automatically to your account.</p>
+        <span class="label">2027 Dashboard &amp; Year Wall</span>
+        <h1>Your 2027 Tracker</h1>
+        <p>Track your yearly momentum at a glance, then manage and rebalance your 12-month wall below.</p>
+      </div>
+
+      <!-- COMPACT TRACKER DASHBOARD -->
+      <div class="tracker" id="tracker">
+        <div class="kpi-row">
+          <div class="kpi gold"><span>Total Goals</span><strong id="kTotal">0</strong></div>
+          <div class="kpi"><span>Active Goals</span><strong id="kActive">0</strong></div>
+          <div class="kpi"><span>Completed</span><strong id="kDone" style="color:var(--c-money)">0</strong></div>
+          <div class="kpi"><span>Months Filled</span><strong id="kMonths">0/12</strong></div>
+          <div class="kpi"><span>Crowded</span><strong id="kCrowded">0</strong></div>
+          <button class="kpi add-tile" id="kCreateBtn" type="button"><span>Create New Goal</span><span class="plus">+</span></button>
+        </div>
+
+        <div class="trk-mid">
+          <div class="trk-card glass">
+            <div class="trk-head">
+              <h3>2027 Overview</h3>
+              <div class="trk-legend">
+                <span><i style="background:#ffb454"></i>Completed</span>
+                <span><i style="background:#8b7bff"></i>Planned</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-tip" id="chartTip">Hover a month to inspect</div>
+              <svg id="overviewSvg" viewBox="0 0 600 200" preserveAspectRatio="none" aria-label="2027 monthly goals chart"></svg>
+            </div>
+          </div>
+
+          <div class="trk-side">
+            <div class="trk-card glass">
+              <div class="donut-row">
+                <div>
+                  <h3 style="font-size:1.08rem">Year Completion</h3>
+                  <p id="donutSub" style="font-size:13px;color:var(--muted);margin-top:6px">Percentage of your 2027 goals completed so far.</p>
+                </div>
+                <div class="donut-box">
+                  <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <circle class="rt" cx="40" cy="40" r="34"/>
+                    <circle class="rf" id="donutFill" cx="40" cy="40" r="34"/>
+                  </svg>
+                  <span id="donutPct">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trk-card glass">
+              <div class="trk-head">
+                <h3>Goal Progress by Area</h3>
+              </div>
+              <div class="area-bars" id="areaBars"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="planner">
@@ -444,6 +539,106 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     });
   }
 
+  var SHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function pad2(n){return n<10?'0'+n:String(n);}
+
+  function smoothPath(pts){
+    if(!pts.length)return '';
+    var d='M '+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      var cp1x=p1[0]+(p2[0]-p0[0])/6,cp1y=p1[1]+(p2[1]-p0[1])/6;
+      var cp2x=p2[0]-(p3[0]-p1[0])/6,cp2y=p2[1]-(p3[1]-p1[1])/6;
+      d+=' C '+cp1x.toFixed(1)+' '+cp1y.toFixed(1)+', '+cp2x.toFixed(1)+' '+cp2y.toFixed(1)+', '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+    }
+    return d;
+  }
+
+  function renderTracker(counts,doneC){
+    var total=state.goals.length,done=state.goals.filter(function(g){return g.done;}).length;
+    var active=total-done,used=counts.filter(function(c){return c>0;}).length;
+    var crowded=counts.filter(function(c){return c>4;}).length;
+    var pctAll=total?Math.round(done/total*100):0;
+
+    $('kTotal').textContent=pad2(total);
+    $('kActive').textContent=pad2(active);
+    $('kDone').textContent=pad2(done);
+    $('kMonths').textContent=used+'/12';
+    $('kCrowded').textContent=pad2(crowded);
+    $('kCrowded').style.color=crowded?'var(--c-life)':'var(--fg)';
+
+    $('donutFill').style.strokeDashoffset=CIRC*(1-pctAll/100);
+    $('donutPct').textContent=pctAll+'%';
+    $('donutSub').textContent=total?(done+' of '+total+' goals completed across '+used+' months.'):'Add your first goal to light up your 2027 progress.';
+
+    /* Life-area progress bars */
+    var ab=$('areaBars');ab.innerHTML='';
+    Object.keys(AREAS).forEach(function(k){
+      var list=state.goals.filter(function(g){return g.area===k;});
+      var d=list.filter(function(g){return g.done;}).length,t=list.length;
+      var p=t?Math.round(d/t*100):0;
+      var row=el('div','abar-row');
+      var top=el('div','abar-top');
+      top.appendChild(el('span','',AREAS[k].label));
+      top.appendChild(el('small','',t?(d+'/'+t+' done'):'0 goals'));
+      var tr=el('div','abar-track'),fl=el('div','abar-fill');
+      fl.style.setProperty('--bar-c',AREAS[k].color);
+      fl.style.width=(t?Math.max(p,6):0)+'%';
+      if(!t)fl.style.opacity='.2';
+      tr.appendChild(fl);row.appendChild(top);row.appendChild(tr);
+      ab.appendChild(row);
+    });
+
+    /* 2027 Monthly Overview SVG Spline Chart */
+    var svg=$('overviewSvg'),tip=$('chartTip');
+    var W=600,H=200,padL=24,padR=16,padT=26,padB=28;
+    var maxV=Math.max(4,Math.max.apply(null,counts));
+    var xStep=(W-padL-padR)/11;
+    function yFor(v){return H-padB-(v/maxV)*(H-padT-padB);}
+    var planPts=[],donePts=[];
+    for(var i=0;i<12;i++){
+      var x=padL+i*xStep;
+      planPts.push([x,yFor(counts[i])]);
+      donePts.push([x,yFor(doneC[i])]);
+    }
+    var doneD=smoothPath(donePts),planD=smoothPath(planPts);
+    var areaD=doneD+' L '+donePts[11][0].toFixed(1)+' '+(H-padB)+' L '+donePts[0][0].toFixed(1)+' '+(H-padB)+' Z';
+    var grid='';
+    for(var g=0;g<=3;g++){
+      var gy=padT+g*(H-padT-padB)/3;
+      grid+='<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="rgba(154,164,196,.12)" stroke-dasharray="3 5"/>';
+    }
+    var labels='',dots='';
+    var bestIdx=0;for(var b=1;b<12;b++){if(doneC[b]>doneC[bestIdx]||(doneC[b]===doneC[bestIdx]&&counts[b]>counts[bestIdx]))bestIdx=b;}
+    for(var m=0;m<12;m++){
+      var mx=padL+m*xStep;
+      labels+='<text x="'+mx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" fill="#7c87ab" font-family="JetBrains Mono,monospace" font-size="10">'+SHORT[m]+'</text>';
+      dots+='<circle cx="'+mx.toFixed(1)+'" cy="'+donePts[m][1].toFixed(1)+'" r="4.5" fill="#ffb454" stroke="#0a0e1d" stroke-width="2" style="cursor:pointer" data-mi="'+m+'"/>';
+      dots+='<rect x="'+(mx-18).toFixed(1)+'" y="'+padT+'" width="36" height="'+(H-padT-padB)+'" fill="transparent" style="cursor:pointer" data-mi="'+m+'"/>';
+    }
+    svg.innerHTML='<defs><linearGradient id="ovGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb454" stop-opacity=".35"/><stop offset="100%" stop-color="#ffb454" stop-opacity="0"/></linearGradient></defs>'
+      +grid
+      +'<path d="'+planD+'" fill="none" stroke="rgba(139,123,255,.55)" stroke-width="2" stroke-dasharray="5 5"/>'
+      +'<path d="'+areaD+'" fill="url(#ovGrad)"/>'
+      +'<path d="'+doneD+'" fill="none" stroke="#ffb454" stroke-width="2.8" stroke-linecap="round"/>'
+      +labels+dots;
+
+    function showTip(idx){
+      tip.textContent=MONTHS[idx]+' · '+doneC[idx]+' completed / '+counts[idx]+' planned';
+    }
+    showTip(bestIdx);
+    Array.prototype.forEach.call(svg.querySelectorAll('[data-mi]'),function(n){
+      n.addEventListener('pointerenter',function(){showTip(parseInt(n.getAttribute('data-mi'),10));});
+      n.addEventListener('click',function(){showTip(parseInt(n.getAttribute('data-mi'),10));});
+    });
+  }
+
+  $('kCreateBtn').addEventListener('click',function(){
+    var inp=$('goalText');
+    inp.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){inp.focus();},250);
+  });
+
   function render(){
     updateTierUI();
     var chipsEl=$('chips');chipsEl.innerHTML='';
@@ -540,6 +735,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     }else{
       $('note').textContent='';
     }
+    renderTracker(counts,doneC);
   }
 
   $('addForm').addEventListener('submit',function(e){
