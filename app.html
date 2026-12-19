@@ -276,10 +276,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p style="color:var(--muted);font-size:14px;margin-top:6px">Unlock unlimited goals per month — 50% off till January via PayPal or card.</p>
     </div>
     <div class="pay-tabs" id="payTabs">
-      <button type="button" data-plan="plus" aria-pressed="true">Plus — $4.99</button>
-      <button type="button" data-plan="crew" aria-pressed="false">Crew — $12.99</button>
+      <button type="button" data-plan="plus" aria-pressed="true">Plus — $2.49</button>
+      <button type="button" data-plan="crew" aria-pressed="false">Crew — $6.49</button>
     </div>
-    <div class="pay-price" id="payPrice">$4.99 <small>50% off till January</small></div>
+    <div class="pay-price" id="payPrice">$2.49 <small>50% off till January</small></div>
     <div class="pay-status" id="payStatus"></div>
     <div id="paypalBtnHost" class="empty-host"></div>
   </div>
@@ -567,7 +567,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   });
 
   /* PayPal Upgrade Modal */
-  var PLANS={plus:{name:'Yearlight Plus',amount:'4.99',label:'USD · 50% off till January'},crew:{name:'Yearlight Crew',amount:'12.99',label:'USD · 50% off till January'}};
+  var PLANS={plus:{name:'Yearlight Plus',amount:'2.49',label:'USD · 50% off till January'},crew:{name:'Yearlight Crew',amount:'6.49',label:'USD · 50% off till January'}};
   var activePlan='plus',ppSdk=null;
   function openPayModal(plan){
     activePlan=plan||'plus';
