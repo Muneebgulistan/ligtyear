@@ -479,7 +479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><i></i>Yearlight</a>
+    <a class="brand" href="/"><i></i>Yearlight</a>
     <nav class="links" id="mainNav" aria-label="Main">
       <a href="#what">What is this</a>
       <a href="#login">Log in</a>
@@ -489,7 +489,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </nav>
     <div class="bar-act">
       <button class="btn small auth-pill" id="authBtn" type="button">Log in</button>
-      <a class="btn primary small" href="#login">Start planning</a>
+      <a class="btn primary small" id="navCta" href="#login">Start planning</a>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
   </div>
@@ -582,26 +582,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <span class="label">Account access</span>
           <h3 id="inlineAuthTitle" style="font-size:1.45rem;margin-top:6px">Sign in to Yearlight</h3>
         </div>
-        <div class="oauth-stack" style="margin-bottom:4px">
-          <button class="btn oauth" type="button" data-oauth="google">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-            Continue with Google
-          </button>
+        <div id="inlineGuestBox">
+          <div class="oauth-stack" style="margin-bottom:4px">
+            <button class="btn oauth" type="button" data-oauth="google">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+              Continue with Google
+            </button>
+          </div>
+          <div class="auth-div" style="margin:12px 0">or email</div>
+          <div class="auth-tabs" id="inlineAuthTabs" role="group" aria-label="Login or Sign up">
+            <button type="button" data-imode="login" aria-pressed="true">Log in</button>
+            <button type="button" data-imode="signup" aria-pressed="false">Sign up</button>
+          </div>
+          <form class="auth-form" id="inlineAuthForm" style="margin-top:12px">
+            <label for="inEmail">Email
+              <input id="inEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label for="inPass">Password
+              <input id="inPass" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+            </label>
+            <button class="btn primary" id="inSubmit" type="submit">Log in</button>
+          </form>
         </div>
-        <div class="auth-div" style="margin:0">or email</div>
-        <div class="auth-tabs" id="inlineAuthTabs" role="group" aria-label="Login or Sign up">
-          <button type="button" data-imode="login" aria-pressed="true">Log in</button>
-          <button type="button" data-imode="signup" aria-pressed="false">Sign up</button>
+        <div id="inlineSignedBox" hidden style="display:grid;gap:12px">
+          <div class="auth-meta">
+            <b id="inlineEmail">Signed in</b>
+            <span>Your 2027 planner is synced and ready.</span>
+          </div>
+          <a class="btn primary" href="/app.html">Open my 2027 Planner &rarr;</a>
+          <button class="btn small" id="inlineSignOut" type="button">Sign out</button>
         </div>
-        <form class="auth-form" id="inlineAuthForm">
-          <label for="inEmail">Email
-            <input id="inEmail" type="email" required autocomplete="email" placeholder="you@example.com">
-          </label>
-          <label for="inPass">Password
-            <input id="inPass" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
-          </label>
-          <button class="btn primary" id="inSubmit" type="submit">Log in</button>
-        </form>
         <div class="pay-status" id="inlineAuthStatus"></div>
       </div>
     </div>
@@ -1370,6 +1380,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         $('acctTier').textContent=paid?('Plan: '+paid.plan.toUpperCase()+' (Unlimited goals)'):'Plan: Free (up to 5 goals)';
         guestBox.hidden=true;
         acctBox.hidden=false;
+        if($('navCta')){$('navCta').textContent='Open Planner';$('navCta').setAttribute('href','/app.html');}
+        if($('inlineGuestBox'))$('inlineGuestBox').hidden=true;
+        if($('inlineSignedBox')){$('inlineSignedBox').hidden=false;$('inlineSignedBox').style.display='grid';}
+        if($('inlineEmail'))$('inlineEmail').textContent=curUser.email||'Signed in';
+        if($('inlineAuthTitle'))$('inlineAuthTitle').textContent='You’re signed in';
       }else{
         authBtn.textContent='Log in';
         authBtn.title='Log in or sign up';
@@ -1379,6 +1394,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         $('authPass').setAttribute('autocomplete',authMode==='signup'?'new-password':'current-password');
         guestBox.hidden=false;
         acctBox.hidden=true;
+        if($('navCta')){$('navCta').textContent='Start planning';$('navCta').setAttribute('href','#login');}
+        if($('inlineGuestBox'))$('inlineGuestBox').hidden=false;
+        if($('inlineSignedBox')){$('inlineSignedBox').hidden=true;$('inlineSignedBox').style.display='none';}
+        if($('inlineAuthTitle'))$('inlineAuthTitle').textContent='Sign in to Yearlight';
       }
       Array.prototype.forEach.call(document.querySelectorAll('#authTabs button'),function(b){
         b.setAttribute('aria-pressed',String(b.getAttribute('data-amode')===authMode));
@@ -1573,27 +1592,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       });
     }
 
-    $('authSignOut').addEventListener('click',function(){
+    function doSignOut(){
       loadSupabase().then(function(client){return client.auth.signOut();}).then(function(){
         curUser=null;
         updateAuthUI();
         setAuthStatus('Signed out.','ok');
+        setInlineStatus('Signed out.','ok');
         toast('Signed out');
       });
-    });
+    }
+    $('authSignOut').addEventListener('click',doSignOut);
+    if($('inlineSignOut'))$('inlineSignOut').addEventListener('click',doSignOut);
 
+    var isOAuthReturn=/(#|&)(access_token|refresh_token)=|\?code=/.test(location.href);
     loadSupabase().then(function(client){
       client.auth.getSession().then(function(res){
-        if(res&&res.data&&res.data.session&&res.data.session.user){
-          goToWorkspace();
-          return;
-        }
+        curUser=res&&res.data&&res.data.session?res.data.session.user:null;
         updateAuthUI();
+        if(curUser&&isOAuthReturn)goToWorkspace();
       });
       client.auth.onAuthStateChange(function(ev,session){
-        if((ev==='SIGNED_IN'||ev==='INITIAL_SESSION')&&session&&session.user){
-          goToWorkspace();
-        }
+        curUser=session&&session.user?session.user:null;
+        updateAuthUI();
+        if(ev==='SIGNED_IN'&&curUser&&isOAuthReturn)goToWorkspace();
       });
       loadRemoteReviews();
     }).catch(function(){});
