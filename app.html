@@ -138,23 +138,6 @@ form.add input:focus,form.add select:focus,textarea.in:focus,input.in:focus,sele
 .mbar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
 .mbar b{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--mc),#fff);transition:width .7s ease}
 
-/* Section 2: What's Complete */
-.comp-layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
-.comp-form{padding:24px;display:grid;gap:14px}
-.comp-form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
-.comp-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.comp-list{display:grid;gap:14px}
-.comp-item{padding:20px 22px;display:grid;gap:10px;border-left:3px solid var(--c-money)}
-.comp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.comp-title{display:flex;align-items:center;gap:10px;font:600 1.08rem var(--display)}
-.comp-check{width:22px;height:22px;border-radius:50%;background:rgba(143,209,139,.2);color:var(--c-money);display:grid;place-items:center;font-size:13px;flex:none}
-.comp-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 11.5px var(--mono);color:var(--muted)}
-.comp-tag{padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04)}
-.comp-note-box{display:flex;gap:8px;align-items:flex-start}
-.comp-note-box textarea{min-height:54px;resize:vertical;font-size:13.5px}
-.comp-empty{padding:36px 24px;text-align:center;color:var(--muted)}
-.comp-empty h3{font-size:1.25rem;color:var(--fg);margin-bottom:8px}
-
 /* Upgrade / PayPal Modal */
 .pay-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(6,9,20,.78);backdrop-filter:blur(10px)}
 .pay-modal[hidden]{display:none}
@@ -207,8 +190,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap bar">
     <a class="brand" href="#planner"><i></i>Yearlight</a>
     <nav class="links" aria-label="Workspace">
-      <a href="#planner" class="act">1. Planner</a>
-      <a href="#completed">2. What’s complete</a>
+      <a href="#planner" class="act">2027 Planner</a>
     </nav>
     <div class="bar-act">
       <span class="user-tag" id="userEmail">Signed in</span>
@@ -223,7 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <section id="planner">
     <div class="wrap">
       <div class="sec-head">
-        <span class="label">Section 1 · 2027 Plan Builder</span>
+        <span class="label">2027 Plan Builder</span>
         <h1>Your 2027 Year Wall</h1>
         <p>Add goals to each month, drag them to rebalance crowded months, and tick them off as you finish. Everything syncs automatically to your account.</p>
       </div>
@@ -271,7 +253,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <span class="sync-pill" id="syncStatus">Cloud sync active</span>
           </div>
           <textarea id="planText" readonly aria-label="Plan as text"></textarea>
-          <div class="tip"><span><b>Tick a goal</b> to move it into <i>What’s complete</i> below.</span><span><b>Drag</b> between months to rebalance.</span></div>
+          <div class="tip"><span><b>Tick a goal</b> to mark it complete.</span><span><b>Drag</b> between months to rebalance.</span></div>
         </div>
 
         <div>
@@ -279,41 +261,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div class="note" id="note"></div>
           <div class="wall" id="wall"></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: WHAT'S COMPLETE -->
-  <section id="completed" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">Section 2 · What’s Complete</span>
-        <h2>Tell Yearlight what you’ve completed</h2>
-        <p>Every goal you tick off above lands here. Log a newly finished milestone directly or write a short note on what worked and what you learned.</p>
-      </div>
-
-      <div class="comp-layout">
-        <form class="comp-form glass" id="compForm" autocomplete="off">
-          <h3>Log a completed milestone</h3>
-          <label for="compTitle">What did you complete?
-            <input class="in" id="compTitle" type="text" maxlength="80" required placeholder="Launched my portfolio site">
-          </label>
-          <div class="comp-row2">
-            <label for="compArea">Area
-              <select class="in" id="compArea"></select>
-            </label>
-            <label for="compMonth">Month
-              <select class="in" id="compMonth"></select>
-            </label>
-          </div>
-          <label for="compNote">Notes / reflection (optional)
-            <textarea class="in" id="compNote" rows="3" maxlength="300" placeholder="What helped you finish it? Any key takeaway?"></textarea>
-          </label>
-          <button class="btn primary" type="submit">Mark as complete</button>
-          <button class="btn small" id="copyWinsBtn" type="button">Copy completed wins</button>
-        </form>
-
-        <div class="comp-list" id="compList"></div>
       </div>
     </div>
   </section>
@@ -418,15 +365,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   }
 
   /* Populate dropdowns */
-  ['goalArea','compArea'].forEach(function(id){
-    var sel=$(id);
-    Object.keys(AREAS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=AREAS[k].label;sel.appendChild(o);});
-  });
-  ['goalMonth','compMonth'].forEach(function(id){
-    var sel=$(id);
-    MONTHS.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m;sel.appendChild(o);});
-    sel.value=0;
-  });
+  Object.keys(AREAS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=AREAS[k].label;$('goalArea').appendChild(o);});
+  MONTHS.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m;$('goalMonth').appendChild(o);});
+  $('goalMonth').value=0;
 
   function promptUpgrade(){
     toast('Free plan limit reached (5/5 goals). Upgrade for unlimited goals.','Upgrade',function(){openPayModal('plus');});
@@ -597,8 +538,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     }else{
       $('note').textContent='';
     }
-
-    renderCompleted();
   }
 
   $('addForm').addEventListener('submit',function(e){
@@ -606,14 +545,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     var inp=$('goalText'),v=inp.value.trim();
     if(!v)return;
     if(addGoal(v,$('goalArea').value,parseInt($('goalMonth').value,10),false,'')){inp.value='';inp.focus();}
-  });
-  $('compForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var title=$('compTitle').value.trim(),note=$('compNote').value.trim();
-    if(!title)return;
-    if(addGoal(title,$('compArea').value,parseInt($('compMonth').value,10),true,note)){
-      $('compForm').reset();
-    }
   });
   $('clearBtn').addEventListener('click',function(){
     if(!state.goals.length)return;
@@ -628,17 +559,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       var gs=state.goals.filter(function(g){return g.month===i;});
       if(!gs.length)return;
       lines.push(m);
-      gs.forEach(function(g){lines.push('- ['+(g.done?'x':' ')+'] '+g.text+' ('+(AREAS[g.area]?AREAS[g.area].label:g.area)+')'+(g.note?' — '+g.note:''));});
+      gs.forEach(function(g){lines.push('- ['+(g.done?'x':' ')+'] '+g.text+' ('+(AREAS[g.area]?AREAS[g.area].label:g.area)+')');});
       lines.push('');
     });
     navigator.clipboard.writeText(lines.join('\n')).then(function(){toast('Plan copied!');},function(){$('planText').value=lines.join('\n');$('planText').style.display='block';});
-  });
-  $('copyWinsBtn').addEventListener('click',function(){
-    var wins=state.goals.filter(function(g){return g.done;});
-    if(!wins.length){toast('No completed wins yet');return;}
-    var lines=['My 2027 Completed Wins',''];
-    wins.forEach(function(g){lines.push('- [x] '+g.text+' ('+MONTHS[g.month]+')'+(g.note?'\n  Note: '+g.note:''));});
-    navigator.clipboard.writeText(lines.join('\n')).then(function(){toast('Completed wins copied!');});
   });
 
   /* PayPal Upgrade Modal */
