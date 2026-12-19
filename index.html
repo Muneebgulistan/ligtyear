@@ -455,6 +455,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .auth-meta b{color:var(--fg)}
 .auth-meta span{color:var(--muted);font-size:13px}
 .btn.auth-pill{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.auth-dp{width:38px;height:38px;padding:0;border-radius:50%;overflow:hidden;border:2px solid rgba(255,180,84,.55);background:linear-gradient(135deg,#ffd08a,var(--accent));color:var(--accent-ink);font:700 15px var(--display);flex:none}
+.btn.auth-dp img{width:100%;height:100%;object-fit:cover;display:block}
 .oauth-stack{display:grid;gap:10px;margin-bottom:14px}
 .btn.oauth{width:100%;justify-content:center;gap:10px;padding:12px 16px;font-size:14.5px;background:rgba(255,255,255,.06);border-color:var(--line-2)}
 .btn.oauth:hover{background:rgba(255,255,255,.11);border-color:var(--muted)}
@@ -1371,13 +1373,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     function updateAuthUI(){
       var paid=getPaidTier();
       if(curUser){
-        var handle=(curUser.email||'Account').split('@')[0];
-        authBtn.textContent=handle;
-        authBtn.title='Signed in as '+curUser.email;
+        var meta=curUser.user_metadata||{};
+        var dp=meta.avatar_url||meta.picture||'';
+        authBtn.innerHTML='';
+        authBtn.classList.add('auth-dp');
+        authBtn.setAttribute('aria-label','Account');
+        authBtn.title='Account';
+        if(dp){
+          var img=document.createElement('img');
+          img.src=dp;img.alt='Profile';img.referrerPolicy='no-referrer';
+          img.onerror=function(){authBtn.textContent=((curUser.email||'U')[0]||'U').toUpperCase();};
+          authBtn.appendChild(img);
+        }else{
+          authBtn.textContent=((curUser.email||'U')[0]||'U').toUpperCase();
+        }
         $('authTitle').textContent='Your account';
         $('authSub').textContent='Your 2027 plan syncs automatically to Supabase.';
         $('acctEmail').textContent=curUser.email||'Signed in';
-        $('acctTier').textContent=paid?('Plan: '+paid.plan.toUpperCase()+' (Unlimited goals)'):'Plan: Free (up to 5 goals)';
+        $('acctTier').textContent=paid?('Plan: '+paid.plan.toUpperCase()+' (Unlimited goals)'):'Plan: Solo (1 goal per month)';
         guestBox.hidden=true;
         acctBox.hidden=false;
         if($('navCta')){$('navCta').textContent='Open Planner';$('navCta').setAttribute('href','/app.html');}
@@ -1386,7 +1399,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         if($('inlineEmail'))$('inlineEmail').textContent=curUser.email||'Signed in';
         if($('inlineAuthTitle'))$('inlineAuthTitle').textContent='You’re signed in';
       }else{
+        authBtn.classList.remove('auth-dp');
         authBtn.textContent='Log in';
+        authBtn.setAttribute('aria-label','Log in');
         authBtn.title='Log in or sign up';
         $('authTitle').textContent=authMode==='signup'?'Create your account':'Sign in to Yearlight';
         $('authSub').textContent='Save your 2027 plan and unlocked tier across devices.';

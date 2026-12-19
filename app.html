@@ -55,7 +55,8 @@ nav.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
 nav.links a{text-decoration:none;position:relative;padding-block:4px}
 nav.links a:hover,nav.links a.act{color:var(--fg)}
 .bar-act{display:flex;align-items:center;gap:10px}
-.user-tag{font:500 13px var(--mono);color:var(--muted);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(20,26,53,.55);max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-dp{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,180,84,.55);background:linear-gradient(135deg,#ffd08a,var(--accent));color:var(--accent-ink);font:700 15px var(--display);display:grid;place-items:center;flex:none}
+.user-dp img{width:100%;height:100%;object-fit:cover;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14.5px/1 var(--body);padding:12px 18px;border-radius:11px;border:1px solid var(--line-2);background:rgba(20,26,53,.55);color:var(--fg);text-decoration:none;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
 .btn:hover{border-color:var(--muted);transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
@@ -170,7 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .comp-layout{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
-  nav.links,.user-tag{display:none}
+  nav.links{display:none}
 }
 </style>
 </head>
@@ -193,9 +194,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a href="#planner" class="act">2027 Planner</a>
     </nav>
     <div class="bar-act">
-      <span class="user-tag" id="userEmail">Signed in</span>
       <button class="btn primary small" id="upgradeBtn" type="button">Upgrade</button>
       <button class="btn small" id="signOutBtn" type="button">Sign out</button>
+      <div class="user-dp" id="userDp" aria-label="Profile"></div>
     </div>
   </div>
 </header>
@@ -641,7 +642,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       return;
     }
     curUser=session.user;
-    $('userEmail').textContent=curUser.email||'Signed in';
+    (function(){
+      var dpEl=$('userDp'),meta=curUser.user_metadata||{},dp=meta.avatar_url||meta.picture||'';
+      var initial=((curUser.email||'U')[0]||'U').toUpperCase();
+      dpEl.innerHTML='';
+      if(dp){
+        var img=document.createElement('img');
+        img.src=dp;img.alt='Profile';img.referrerPolicy='no-referrer';
+        img.onerror=function(){dpEl.textContent=initial;};
+        dpEl.appendChild(img);
+      }else{
+        dpEl.textContent=initial;
+      }
+    })();
     /* Load local fallback first, then override from Supabase */
     try{
       var raw=localStorage.getItem(KEY);
