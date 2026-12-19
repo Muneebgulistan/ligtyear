@@ -345,8 +345,10 @@ form.add .btn.primary{white-space:nowrap;padding:13px 22px}
 .plan:hover{transform:translateY(-4px)}
 .plan.mid{background:linear-gradient(180deg,rgba(255,180,84,.13),rgba(20,26,53,.75) 55%) padding-box,linear-gradient(150deg,#ffc87c,#8b7bff 60%,rgba(255,138,122,.6)) border-box;box-shadow:0 20px 70px rgba(255,166,70,.14)}
 .plan h3{font-size:1.25rem;font-weight:600;letter-spacing:0}
-.price{font:700 2.8rem/1 var(--display);letter-spacing:-.03em}
+.price{font:700 2.8rem/1 var(--display);letter-spacing:-.03em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price small{font:400 14px var(--body);color:var(--muted);letter-spacing:0}
+.price s{font:500 1.25rem/1 var(--display);color:var(--muted);opacity:.65;letter-spacing:0}
+.promo-pill{display:inline-flex;align-items:center;width:max-content;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,180,84,.16);color:var(--accent);border:1px solid rgba(255,180,84,.35)}
 .plan ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:10px;color:#a9b2cf;font-size:15px}
 .plan li{padding-left:24px;position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:5px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
@@ -572,7 +574,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <ul class="login-points">
           <li><span class="num">1</span><div><b>Your 2027 Plan Builder</b> — map goals across 12 months, filter by life area, and drag to rebalance.</div></li>
           <li><span class="num">2</span><div><b>Cloud synced &amp; private</b> — sign in with Google or email to access your 2027 wall from any device.</div></li>
-          <li><span class="num">3</span><div><b>Start free</b> — up to 5 goals free forever, or unlock unlimited goals anytime with a one-time payment.</div></li>
+          <li><span class="num">3</span><div><b>Start free on Solo</b> — 1 goal per month free forever, or unlock unlimited goals (50% off till January).</div></li>
         </ul>
       </div>
       <div class="login-card glass">
@@ -655,18 +657,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
       <div class="plans">
         <div class="plan glass">
-          <h3>Free</h3>
+          <h3>Solo</h3>
           <div class="price">$0 <small>forever</small></div>
           <ul>
             <li>One plan for 2027</li>
             <li>Twelve-month year wall</li>
-            <li>Up to 5 goals</li>
+            <li>1 goal per month</li>
           </ul>
-          <a class="btn" href="#login">Start free</a>
+          <a class="btn" href="#login">Start Solo free</a>
         </div>
         <div class="plan glass mid">
+          <span class="promo-pill">50% off till January</span>
           <h3>Plus</h3>
-          <div class="price" id="pricePlus">$4.99 <small>one-time</small></div>
+          <div class="price" id="pricePlus">$4.99 <s>$9.98</s></div>
           <ul>
             <li>Unlimited goals and years</li>
             <li>Quarterly check-in reminders</li>
@@ -676,8 +679,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <button class="btn primary" type="button" data-buy="plus">Pay with PayPal</button>
         </div>
         <div class="plan glass">
+          <span class="promo-pill">50% off till January</span>
           <h3>Crew</h3>
-          <div class="price" id="priceCrew">$12.99 <small>one-time, up to 5 people</small></div>
+          <div class="price" id="priceCrew">$12.99 <s>$25.98</s></div>
           <ul>
             <li>Everything in Plus</li>
             <li>One shared year wall</li>
@@ -686,7 +690,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <button class="btn" type="button" data-buy="crew">Pay with PayPal</button>
         </div>
       </div>
-      <p class="fine">One-time payment via PayPal — no recurring subscription. Pay with PayPal or any debit/credit card.</p>
+      <p class="fine">50% launch discount active till January. Pay securely with PayPal or any debit/credit card.</p>
     </div>
   </section>
 
@@ -1222,8 +1226,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   /* ---------- PayPal Checkout (One-time) ---------- */
   (function(){
     var PLANS={
-      plus:{name:'Yearlight Plus',amount:'4.99',label:'USD one-time'},
-      crew:{name:'Yearlight Crew',amount:'12.99',label:'USD one-time, up to 5 people'}
+      plus:{name:'Yearlight Plus',amount:'4.99',label:'USD · 50% off till January'},
+      crew:{name:'Yearlight Crew',amount:'12.99',label:'USD · 50% off till January'}
     };
     var TIER_KEY='yearlight-paid-tier';
     var activePlan='plus',cfgPromise=null,sdkPromise=null;

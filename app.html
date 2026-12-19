@@ -271,15 +271,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="pay-card glass">
     <button class="pay-close" id="payClose" type="button" aria-label="Close">&times;</button>
     <div>
-      <span class="label">Unlock Unlimited Goals</span>
+      <span class="label">50% Off Till January</span>
       <h3 id="payTitle" style="font-size:1.5rem;margin-top:6px">Upgrade your Yearlight plan</h3>
-      <p style="color:var(--muted);font-size:14px;margin-top:6px">One-time payment via PayPal or debit/credit card.</p>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px">Unlock unlimited goals per month — 50% off till January via PayPal or card.</p>
     </div>
     <div class="pay-tabs" id="payTabs">
       <button type="button" data-plan="plus" aria-pressed="true">Plus — $4.99</button>
       <button type="button" data-plan="crew" aria-pressed="false">Crew — $12.99</button>
     </div>
-    <div class="pay-price" id="payPrice">$4.99 <small>USD one-time</small></div>
+    <div class="pay-price" id="payPrice">$4.99 <small>50% off till January</small></div>
     <div class="pay-status" id="payStatus"></div>
     <div id="paypalBtnHost" class="empty-host"></div>
   </div>
@@ -288,7 +288,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer>
   <div class="wrap">
     <span>Yearlight — Your 2027 Workspace</span>
-    <span class="label" id="footerTier">Free plan (up to 5 goals)</span>
+    <span class="label" id="footerTier">Solo plan (1 goal per month)</span>
   </div>
 </footer>
 
@@ -302,7 +302,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     learning:{label:'Learning',color:'#a99bff'},
     life:{label:'Life',color:'#ff8a7a'}
   };
-  var KEY='yearlight-2027-plan',TIER_KEY='yearlight-paid-tier',FREE_LIMIT=5,CIRC=213.63;
+  var KEY='yearlight-2027-plan',TIER_KEY='yearlight-paid-tier',SOLO_MONTH_LIMIT=1,CIRC=213.63;
   var $=function(id){return document.getElementById(id);};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
   var CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
@@ -369,12 +369,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   MONTHS.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m;$('goalMonth').appendChild(o);});
   $('goalMonth').value=0;
 
-  function promptUpgrade(){
-    toast('Free plan limit reached (5/5 goals). Upgrade for unlimited goals.','Upgrade',function(){openPayModal('plus');});
+  function monthCount(m){return state.goals.filter(function(g){return g.month===m;}).length;}
+  function promptUpgrade(m){
+    var mn=typeof m==='number'?MONTHS[m]:'that month';
+    toast('Solo plan allows 1 goal per month ('+mn+' is full). 50% off till January!','Upgrade',function(){openPayModal('plus');});
   }
 
   function addGoal(text,area,month,done,note){
-    if(!isPaidUser()&&state.goals.length>=FREE_LIMIT){promptUpgrade();return false;}
+    if(!isPaidUser()&&monthCount(month)>=SOLO_MONTH_LIMIT){promptUpgrade(month);return false;}
     state.goals.push({
       id:state.nextId++,
       text:text,
@@ -396,8 +398,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       $('upgradeBtn').textContent='\u2713 '+paid.plan.toUpperCase();
       $('footerTier').textContent=paid.plan.toUpperCase()+' plan · Unlimited goals';
     }else{
-      $('upgradeBtn').textContent='Upgrade';
-      $('footerTier').textContent='Free plan (up to 5 goals)';
+      $('upgradeBtn').textContent='Upgrade (50% off)';
+      $('footerTier').textContent='Solo plan (1 goal per month)';
     }
   }
 
@@ -496,7 +498,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
       var qa=el('button','qa','+ Add goal');qa.type='button';
       qa.addEventListener('click',function(){
-        if(!isPaidUser()&&state.goals.length>=FREE_LIMIT){promptUpgrade();return;}
+        if(!isPaidUser()&&counts[mi]>=SOLO_MONTH_LIMIT){promptUpgrade(mi);return;}
         var inp=el('input','qin');inp.type='text';inp.maxLength=80;inp.placeholder='New goal, then Enter';
         qa.replaceWith(inp);inp.focus();
         inp.addEventListener('keydown',function(e){
@@ -516,6 +518,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         var id=parseInt(e.dataTransfer.getData('text/plain'),10);
         var g=state.goals.filter(function(q){return q.id===id;})[0];
         if(!g||g.month===mi)return;
+        if(!isPaidUser()&&counts[mi]>=SOLO_MONTH_LIMIT){promptUpgrade(mi);return;}
         g.month=mi;save();render();toast('Moved to '+name);
       });
       wall.appendChild(card);
@@ -530,11 +533,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     $('rTitle').textContent=!total?'A blank 2027':(pctAll===100?'Year complete!':(done>0?'Momentum is building':'Ready when you are'));
     $('rSub').textContent=!total?'Add your first goal on the right.':(done+' of '+total+' completed · Busiest: '+MONTHS[busiest]);
 
-    if(!isPaidUser()&&total>=FREE_LIMIT){
-      $('note').innerHTML='Free plan limit reached (<strong>'+total+'/'+FREE_LIMIT+' goals</strong>). <button type="button" id="inlineUpg" style="background:none;border:0;color:var(--accent);font:600 13.5px var(--body);cursor:pointer;padding:0;text-decoration:underline">Upgrade to Plus ($4.99) or Crew ($12.99)</button> for unlimited goals.';
+    if(!isPaidUser()){
+      $('note').innerHTML='Solo plan: <strong>1 goal per month</strong> ('+used+'/12 months filled). <button type="button" id="inlineUpg" style="background:none;border:0;color:var(--accent);font:600 13.5px var(--body);cursor:pointer;padding:0;text-decoration:underline">Upgrade (50% off till January)</button> for unlimited goals.';
       $('inlineUpg').addEventListener('click',function(){openPayModal('plus');});
-    }else if(!isPaidUser()){
-      $('note').textContent='Free plan: '+total+' of '+FREE_LIMIT+' goals used.';
     }else{
       $('note').textContent='';
     }
@@ -566,7 +567,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   });
 
   /* PayPal Upgrade Modal */
-  var PLANS={plus:{name:'Yearlight Plus',amount:'4.99',label:'USD one-time'},crew:{name:'Yearlight Crew',amount:'12.99',label:'USD one-time, up to 5 people'}};
+  var PLANS={plus:{name:'Yearlight Plus',amount:'4.99',label:'USD · 50% off till January'},crew:{name:'Yearlight Crew',amount:'12.99',label:'USD · 50% off till January'}};
   var activePlan='plus',ppSdk=null;
   function openPayModal(plan){
     activePlan=plan||'plus';
