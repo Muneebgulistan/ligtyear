@@ -66,6 +66,7 @@ The database migration is in `supabase/migrations/`. Apply it to your Supabase p
 .
 ├── index.html          # Landing page
 ├── app.html            # Planner and analytics workspace
+├── admin-dashboard.html # Local CSV reporting dashboard
 ├── api/
 │   └── config.js       # Runtime configuration endpoint
 ├── supabase/
@@ -76,6 +77,17 @@ The database migration is in `supabase/migrations/`. Apply it to your Supabase p
 ├── og-image.png        # Social preview image
 └── package.json        # Project dependencies
 ```
+
+## Business reporting
+
+Open `admin-dashboard.html` in a browser to use the local reporting dashboard. Select **Load sample data** for a preview, or import CSV exports from Google Analytics and PayPal.
+
+1. Export daily traffic totals with a date and sessions column. Users and traffic source are optional.
+2. Export payment transactions with date, gross amount, and status columns. Currency and plan are optional.
+3. Match the columns in the dashboard and select **Import traffic** or **Import payments**.
+4. Use the period and currency selectors to review the reports.
+
+Reports are processed in the browser and cleared on refresh. The dashboard does not connect to Google Analytics or PayPal automatically. Gross totals include rows with completed, complete, paid, succeeded, or success status. They exclude fees and do not subtract refunds. User counts summed across rows may include repeat visitors.
 
 ## Technology
 
