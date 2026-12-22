@@ -12,6 +12,7 @@ create table if not exists public.user_plans (
 alter table public.user_plans enable row level security;
 
 grant select, insert, update, delete on table public.user_plans to authenticated;
+grant select on table public.user_plans to service_role;
 
 drop policy if exists "Users read own plan" on public.user_plans;
 create policy "Users read own plan"
@@ -54,6 +55,7 @@ alter table public.reviews enable row level security;
 
 grant select, insert on table public.reviews to anon, authenticated;
 grant delete on table public.reviews to authenticated;
+grant select on table public.reviews to service_role;
 
 drop policy if exists "Anyone can read reviews" on public.reviews;
 create policy "Anyone can read reviews"
