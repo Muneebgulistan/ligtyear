@@ -1,8 +1,6 @@
-// Admin-only API. Verifies the caller's Supabase session, checks the email against
-// ADMIN_EMAILS, then reads data with the server-side service key (never sent to the browser).
-function clean(v) {
-  return String(v || '').replace(/^\uFEFF/, '').trim();
-}
+// Admin-only API. Requires the signed admin login cookie, then reads data with the
+// server-side Supabase service key (never sent to the browser).
+const auth = require('./_auth');
 
 const PRICES = { plus: 2.49, crew: 6.49 };
 const AREAS = ['health', 'career', 'money', 'learning', 'life'];
@@ -12,38 +10,15 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
 
-  const url = clean(process.env.SUPABASE_URL);
-  const pub = clean(process.env.SUPABASE_PUBLISHABLE_KEY);
-  const svc = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
-  const admins = (clean(process.env.ADMIN_EMAILS) || 'muneebgulistan@gmail.com')
-    .toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  if (!auth.isAuthed(req)) return res.status(401).json({ error: 'Sign in required.' });
 
-  const header = String(req.headers.authorization || '');
-  const token = header.indexOf('Bearer ') === 0 ? header.slice(7) : '';
-  if (!token) return res.status(401).json({ error: 'Sign in required.' });
-  if (!url || !pub) return res.status(500).json({ error: 'Server is missing Supabase configuration.' });
+  const url = auth.clean(process.env.SUPABASE_URL);
+  const svc = auth.clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const adminId = auth.clean(process.env.ADMIN_USER) || 'admin';
 
-  // 1) Who is calling?
-  let me;
-  try {
-    const r = await fetch(url + '/auth/v1/user', { headers: { apikey: pub, Authorization: 'Bearer ' + token } });
-    if (!r.ok) return res.status(401).json({ error: 'Your session is invalid or expired. Sign in again.' });
-    me = await r.json();
-  } catch (e) {
-    return res.status(502).json({ error: 'Could not verify your session.' });
-  }
-  const email = String(me && me.email || '').toLowerCase();
-  const verified = !!(me && (me.email_confirmed_at || me.confirmed_at));
-  if (!email || !verified || admins.indexOf(email) === -1) {
-    return res.status(403).json({ error: 'This account is not an admin.' });
-  }
-
-  // 2) Admin confirmed. The service key must be configured.
+  if (!url) return res.status(500).json({ error: 'Server is missing Supabase configuration.' });
   if (!svc) {
-    return res.status(500).json({
-      error: 'SUPABASE_SERVICE_ROLE_KEY is not configured yet.',
-      setup: true
-    });
+    return res.status(500).json({ error: 'SUPABASE_SERVICE_ROLE_KEY is not configured yet.', setup: true });
   }
   const sh = { apikey: svc };
   if (svc.indexOf('eyJ') === 0) sh.Authorization = 'Bearer ' + svc;
@@ -55,7 +30,6 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    // Auth users (paged)
     let users = [];
     for (let page = 1; page <= 10; page++) {
       const out = await getJson('/auth/v1/admin/users?page=' + page + '&per_page=200');
@@ -135,7 +109,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       generatedAt: new Date().toISOString(),
-      admin: email,
+      admin: adminId,
       totals: totals,
       providers: providers,
       signups: Object.keys(signupMap).map(function (d) { return { d: d, n: signupMap[d] }; }),

@@ -2,6 +2,9 @@
 .env.*
 node_modules
 supabase
+scripts
+admin-dashboard.html
+README.md
 Yearlight 1.html
 *.mp4
 yearlight_reel_cover.png
